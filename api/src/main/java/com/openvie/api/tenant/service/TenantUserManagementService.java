@@ -58,6 +58,7 @@ import com.openvie.api.tenant.repository.WorkspaceMemberRepository;
 import com.openvie.api.tenant.api.event.AccountCreatedEvent;
 import com.openvie.api.tenant.api.event.WorkspaceMemberAddedEvent;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -108,6 +109,8 @@ public class TenantUserManagementService {
     private CacheKeyFactory cacheKeyFactory;
     @Autowired(required = false)
     private BusinessCacheInvalidationPublisher businessInvalidationPublisher;
+    @Value("${app.multi-org.enabled:true}")
+    private boolean multiOrgEnabled = false;
 
     public TenantUserManagementService(
             UserRepository userRepository,
@@ -512,15 +515,27 @@ public class TenantUserManagementService {
 
     /**
      * Self-registration: joins the default workspace plus every PUBLIC
-     * workspace. Refused when the organization disabled self-registration.
+     * workspace of the resolved organization. Refused when self-registration is
+     * disabled or when multi-organization mode requires an explicit {@code orgSlug}.
      */
     @Transactional
     public AcceptedAccount register(String email, String fullName, String passwordHash) {
+        return register(email, fullName, passwordHash, null);
+    }
+
+    /**
+     * Organization-scoped self-registration: resolves one target organization
+     * and joins only its default and PUBLIC workspaces — never scanning all
+     * tenants across organizations.
+     */
+    @Transactional
+    public AcceptedAccount register(String email, String fullName, String passwordHash, String orgSlug) {
         String normalized = normalizeEmail(email);
         if (userRepository.existsByEmailIgnoreCase(normalized)) {
             throw new ConflictException("An account already exists for this email");
         }
-        List<Tenant> joinable = joinableWorkspaces();
+        Organization targetOrg = resolveSelfRegistrationOrganization(orgSlug);
+        List<Tenant> joinable = joinableWorkspaces(targetOrg);
         if (joinable.isEmpty()) {
             throw new ConflictException("Self-registration is not enabled for this installation");
         }
@@ -530,7 +545,7 @@ public class TenantUserManagementService {
                 .orElse(joinable.get(0));
 
         User user = new User();
-        user.setOrganization(anchor.getOrganization());
+        user.setOrganization(targetOrg);
         user.setEmail(normalized);
         user.setFullName(fullName == null || fullName.isBlank() ? normalized : fullName.trim());
         user.setPasswordHash(passwordHash);
@@ -551,22 +566,41 @@ public class TenantUserManagementService {
                 user.getStatus().name(), user.isMustChangePassword());
     }
 
-    /** Workspaces a self-registering account may join, honoring the org toggle. */
-    private List<Tenant> joinableWorkspaces() {
-        List<Tenant> all = workspaceRepository.findAll().stream()
+    void setMultiOrgEnabled(boolean multiOrgEnabled) {
+        this.multiOrgEnabled = multiOrgEnabled;
+    }
+
+    private Organization resolveSelfRegistrationOrganization(String rawOrgSlug) {
+        String slug = rawOrgSlug == null ? "" : rawOrgSlug.trim();
+        if (!slug.isEmpty()) {
+            Organization org = organizationRepository.findBySlugIgnoreCase(slug)
+                    .orElseThrow(() -> new ConflictException(
+                            "Self-registration is not enabled for this organization"));
+            if (!org.isAllowSelfRegistration()) {
+                throw new ConflictException("Self-registration is not enabled for this organization");
+            }
+            return org;
+        }
+        if (multiOrgEnabled || organizationRepository.count() > 1) {
+            throw new BadRequestException("Organization slug is required for self-registration");
+        }
+        Organization singleOrg = organizationRepository.findFirstByOrderByCreatedAtAsc()
+                .orElseThrow(() -> new ConflictException(
+                        "Self-registration is not enabled for this installation"));
+        if (!singleOrg.isAllowSelfRegistration()) {
+            throw new ConflictException("Self-registration is not enabled for this installation");
+        }
+        return singleOrg;
+    }
+
+    /** Workspaces inside one organization that a self-registering account may join. */
+    private List<Tenant> joinableWorkspaces(Organization organization) {
+        if (!organization.isAllowSelfRegistration()) {
+            return List.of();
+        }
+        return workspaceRepository.findByOrganization_IdOrderByCreatedAtAsc(organization.getId()).stream()
                 .filter(workspace -> workspace.getStatus()
                         == com.openvie.api.tenant.api.TenantStatus.ACTIVE)
-                .toList();
-        if (all.isEmpty()) {
-            return List.of();
-        }
-        boolean allowed = all.stream()
-                .anyMatch(workspace -> workspace.getOrganization().isAllowSelfRegistration());
-        if (!allowed) {
-            return List.of();
-        }
-        return all.stream()
-                .filter(workspace -> workspace.getOrganization().isAllowSelfRegistration())
                 .filter(workspace -> workspace.isDefaultWorkspace()
                         || workspace.getVisibility() == WorkspaceVisibility.PUBLIC)
                 .toList();

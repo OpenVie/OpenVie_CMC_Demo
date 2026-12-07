@@ -1082,7 +1082,7 @@ class TestAnswerPolish:
             "[đường dẫn truy cập kho mã nguồn chứa đầy đủ nội dung kết quả dự thi]."
         )
         assert "[đường dẫn" not in polished
-        assert "đường dẫn do ban tổ chức cung cấp" in polished
+        assert "đường dẫn do ban organization cung cấp" in polished
 
 
 class StreamingAnswerModel(FakeChatModel):

@@ -24,6 +24,7 @@ const PAGE_TITLE_KEYS = {
   "/": "chat",
   "/login": "login",
   "/register": "register",
+  "/register-org": "registerOrg",
   "/setup": "setup",
   "/change-password": "changePassword",
   "/accept-invitation": "acceptInvitation",

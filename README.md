@@ -26,6 +26,8 @@
 
 OpenVie is an open-source framework for building, running, and extending internal business applications. It combines a headless core — identity, API gateway, data, workflow, events, audit, analytics — with **BizApps**, a declarative layer that turns a JSON manifest into a working app, and a built-in knowledge/AI layer.
 
+> **OLP Phần mềm nguồn mở 2026 (DX-OS Demo Fork):** This repository extends upstream [OpenVie](https://github.com/OpenVie/OpenVie) (Copyright 2026 LinkedNodeDigital, Apache License 2.0) with **Hosted Multi-Organization Mode (Level 1: 1 email = 1 isolated organization)** and a **public DX-OS Landing Page** for live multi-tenant evaluation. All upstream Apache-2.0 licenses, `NOTICE`, and `THIRD_PARTY_LICENSES.md` attributions are preserved intact.
+
 RAG is part of the core and serves two jobs: document Q&A over enterprise knowledge bases, and context for in-app assistants in BizApp. It indexes documents and app records, answers with citations, and helps AI draft manifests.
 
 Instead of adding a new backend for every business process, teams define forms, records, reports, approval flows, and integrations in a BizApp and install it on the same platform. The core stays stable; apps change with the business.
@@ -99,7 +101,7 @@ The DX-OS reference seven-layer stack maps to the [technology stack](#technology
 - **Workflow and approvals** — one- or two-level Flowable BPMN, SLA reminders/escalation, shared task inbox.
 - **Integration** — email, HMAC-signed webhooks, HTTP/MQTT connectors with credential vault, allowlists, and SSRF protection.
 - **Data and analytics** — PostgreSQL, SeaweedFS, Qdrant/Kuzu, Parquet, and DuckDB; transactional data stays separate from analytics.
-- **Self-hosted** — Docker Compose, Apache APISIX, Keycloak, and local Ollama.
+- **Self-hosted & Hosted Multi-Organization (OLP 2026 DX-OS Demo)** — supports both single-organization self-hosting (`/setup`, `MULTI_ORG_ENABLED=false`) and hosted multi-organization self-signup (`POST /api/v1/auth/register-org`, `/register-org`, `MULTI_ORG_ENABLED=true`) where each email provisions its own isolated Organization (`ORG_OWNER`), default `general` workspace, Knowledge Base, and AI assistant, fronted by a bilingual public DX-OS Landing Page at `/`.
 
 ## Technology stack
 
@@ -341,7 +343,7 @@ All business capabilities are available over JSON at `/api/v1/**`; the AI tier a
 
 | Area | Base path | Covers |
 | --- | --- | --- |
-| Authentication and setup | `/api/v1/auth`, `/api/v1/setup` | Password login, refresh, SSO exchange, first-run owner |
+| Authentication and setup | `/api/v1/auth`, `/api/v1/setup` | Password login, refresh, SSO exchange, multi-org signup (`/register-org`), first-run owner |
 | Documents | `/api/v1/documents` | Upload, download, metadata, approval state |
 | Chat | `/api/v1/chat` | Sessions, messages, SSE and synchronous JSON answers |
 | BizApps | `/api/v1/bizapps` | Drafts, install/upgrade, records, reports, credentials |
@@ -372,9 +374,14 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the licen
 - **Discord:** [discord.gg/zbQbA8GqW](https://discord.gg/zbQbA8GqW)
 - **Issues and feature requests:** [GitHub Issues](https://github.com/OpenVie/OpenVie/issues)
 
-## License
+## License & Attribution
 
-OpenVie source is licensed under the [Apache License 2.0](LICENSE), copyright 2026 LinkedNodeDigital. See [NOTICE](NOTICE) and [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+Upstream OpenVie source is licensed under the [Apache License 2.0](LICENSE), copyright 2026 LinkedNodeDigital. See [NOTICE](NOTICE) and [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+
+### Extensions added in this OLP 2026 DX-OS Demo fork
+
+- **Hosted Multi-Organization self-signup (Level 1)**: added `POST /api/v1/auth/register-org`, `app.multi-org.enabled` (`MULTI_ORG_ENABLED`) configuration flag, org-scoped `orgSlug` enforcement on `/api/v1/auth/register`, removal of global `tenants.findAll()` assumptions in `TenantModuleApiImpl` and `TenantUserManagementService`, and PostgreSQL multi-org isolation integration tests.
+- **Public DX-OS Landing Page & `/register-org` flow**: added a bilingual (Vietnamese / English) landing page at `/` for unauthenticated visitors showcasing the 3-tier DX-OS architecture, declarative BizApps, Flowable BPMN approvals, and workspace-scoped RAG Q&A, plus the self-service `/register-org` onboarding page.
 
 Third-party packages, container images, model weights, and datasets retain their own terms.
 

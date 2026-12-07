@@ -14,7 +14,7 @@
 
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
-import { CheckCircle2, FileUp, LayoutGrid, MessageSquare, Settings, Workflow } from "lucide-react"
+import { CheckCircle2, Code2, FileUp, LayoutGrid, MessageSquare, Settings, Workflow } from "lucide-react"
 
 import {
   Callout,
@@ -49,6 +49,7 @@ export default async function DocumentationOverviewPage({ params }: PageProps) {
     { icon: CheckCircle2, title: t("quickstarts.workflowTitle"), text: t("quickstarts.workflowText"), href: "/documentation/workflow" },
     { icon: LayoutGrid, title: t("quickstarts.bizappsTitle"), text: t("quickstarts.bizappsText"), href: "/documentation/bizapps" },
     { icon: Workflow, title: t("quickstarts.composerTitle"), text: t("quickstarts.composerText"), href: "/documentation/composer" },
+    { icon: Code2, title: t("quickstarts.apiTitle"), text: t("quickstarts.apiText"), href: "/documentation/api" },
   ]
 
   const concepts = [

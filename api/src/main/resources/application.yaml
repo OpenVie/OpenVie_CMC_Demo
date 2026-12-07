@@ -56,6 +56,10 @@ logging:
     web: INFO
 
 app:
+  # Hosted multi-organization mode (Level 1: 1 email = 1 isolated organization).
+  # Set MULTI_ORG_ENABLED=false to restore strict single-organization self-hosted mode.
+  multi-org:
+    enabled: ${MULTI_ORG_ENABLED:true}
   # Self-hosted boundary: only the auth routes above and health/info are public.
   # (See bootstrap/config/SecurityConfig for the exact route list.)
   rate-limit:

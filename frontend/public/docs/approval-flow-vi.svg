@@ -101,7 +101,7 @@
     <text x="74" y="32" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fbbf24">Bộ đếm thời gian SLA tự động (Flowable BPMN Engine)</text>
     <text x="74" y="52" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#e2e8f0">
       <tspan fill="#fef08a" font-weight="600">Nhắc nhở sau 24h:</tspan> Tự động phát thông báo khi tác vụ chờ xử lý  ·  
-      <tspan fill="#fef08a" font-weight="600">Chuyển tiếp sau 48h:</tspan> Tự chuyển giao lên Chủ sở hữu tổ chức giải quyết điểm nghẽn
+      <tspan fill="#fef08a" font-weight="600">Chuyển tiếp sau 48h:</tspan> Tự chuyển giao lên Chủ sở hữu organization giải quyết điểm nghẽn
     </text>
   </g>
 </svg>

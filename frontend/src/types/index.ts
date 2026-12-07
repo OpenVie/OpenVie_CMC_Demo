@@ -324,6 +324,7 @@ export interface SetupStatus {
 export interface RegistrationStatus {
   setupRequired: boolean;
   selfRegistrationAllowed: boolean;
+  multiOrgEnabled?: boolean;
 }
 
 export interface TenantWorkspace {

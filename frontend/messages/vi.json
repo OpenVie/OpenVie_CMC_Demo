@@ -1,8 +1,8 @@
 {
   "Metadata": {
-    "title": "OpenVie — Trợ lý AI nội bộ dựa trên tài liệu",
+    "title": "OpenVie — Hệ điều hành doanh nghiệp số mã nguồn mở",
     "productName": "OpenVie",
-    "description": "Truy xuất tri thức theo từng tổ chức để trả lời câu hỏi nội bộ kèm trích dẫn."
+    "description": "Ba tầng DX-OS: lõi dịch vụ dùng chung, không gian H-P-D-I và ứng dụng khai báo. Mã nguồn mở Apache-2.0, tự triển khai hoặc dùng bản demo."
   },
   "Common": {
     "english": "English",
@@ -24,12 +24,12 @@
     "user": "Người dùng",
     "workspaces": "Không gian làm việc",
     "settings": "Cài đặt",
-    "organization": "Tổ chức",
+    "organization": "Organization",
     "apiKeys": "API key",
     "apps": "Ứng dụng",
     "marketplace": "Kho ứng dụng",
     "changePassword": "Đổi mật khẩu",
-    "adminOnly": "Chỉ chủ sở hữu tổ chức mới mở được khu vực này."
+    "adminOnly": "Chỉ chủ sở hữu organization mới mở được khu vực này."
   },
   "PageTitles": {
     "setup": "Thiết lập OpenVie",
@@ -40,14 +40,15 @@
     "approvals": "Hộp thư phê duyệt",
     "documentDetails": "Chi tiết tài liệu",
     "users": "Thành viên",
-    "organization": "Tổ chức",
+    "organization": "Organization",
     "apiKeys": "API key",
     "workspaces": "Không gian làm việc",
     "settings": "Cài đặt",
     "apps": "Ứng dụng",
     "marketplace": "Kho ứng dụng",
     "changePassword": "Đổi mật khẩu",
-    "register": "Tạo tài khoản"
+    "register": "Tạo tài khoản",
+    "registerOrg": "Tạo organization dùng thử"
   },
   "BizApps": {
     "title": "Ứng dụng",
@@ -55,7 +56,7 @@
     "refresh": "Làm mới",
     "retry": "Thử lại",
     "loading": "Đang tải…",
-    "empty": "Chưa cài ứng dụng nào. Hãy nhờ chủ tổ chức cài từ kho ứng dụng.",
+    "empty": "Chưa cài ứng dụng nào. Hãy nhờ chủ organization cài từ kho ứng dụng.",
     "cancel": "Hủy",
     "appCard": "{kind} · phiên bản {version}",
     "entitiesSuffix": "thực thể",
@@ -69,7 +70,7 @@
     },
     "assistant": {
       "welcome": "Đặt câu hỏi về bản ghi và quy trình trong ứng dụng này.",
-      "evidenceHint": "Câu trả lời trích dẫn tài liệu xác thực từ cơ sở tri thức của ứng dụng.",
+      "evidenceHint": "Câu trả lời trích dẫn tài liệu xác thực từ cơ sở tài liệu của ứng dụng.",
       "placeholder": "Hỏi câu hỏi…"
     },
     "action": {
@@ -139,7 +140,7 @@
       "blockNames": {
         "approval_workitem": "Phê duyệt",
         "assistant": "Trợ lý",
-        "knowledge_base": "Cơ sở tri thức",
+        "knowledge_base": "Cơ sở tài liệu",
         "report": "Báo cáo",
         "notify": "Thông báo",
         "webhook_out": "Webhook",
@@ -168,12 +169,12 @@
         "entityFallback": "thực thể",
         "blockFallback": "Khối",
         "fieldCount": "{count} trường",
-        "knowledgeBase": "Cơ sở tri thức",
-        "noKnowledgeBase": "Không dùng cơ sở tri thức",
-        "knowledgeBaseHint": "Trợ lý trả lời từ cơ sở tri thức đã chọn; edge trên canvas được sinh từ lựa chọn này.",
-        "knowledgeBaseMissing": "Thêm khối cơ sở tri thức từ palette để liên kết trợ lý.",
-        "knowledgeBaseAutomaticTitle": "Cơ sở tri thức được tạo tự động",
-        "knowledgeBaseAutomaticBody": "OpenVie tạo cơ sở tri thức riêng cho ứng dụng khi bản ghi được chiếu hoặc trợ lý được dùng. Không cần cấu hình kỹ thuật tại đây."
+        "knowledgeBase": "Cơ sở tài liệu",
+        "noKnowledgeBase": "Không dùng cơ sở tài liệu",
+        "knowledgeBaseHint": "Trợ lý trả lời từ cơ sở tài liệu đã chọn; edge trên canvas được sinh từ lựa chọn này.",
+        "knowledgeBaseMissing": "Thêm khối cơ sở tài liệu từ palette để liên kết trợ lý.",
+        "knowledgeBaseAutomaticTitle": "Cơ sở tài liệu được tạo tự động",
+        "knowledgeBaseAutomaticBody": "OpenVie tạo cơ sở tài liệu riêng cho ứng dụng khi bản ghi được chiếu hoặc trợ lý được dùng. Không cần cấu hình kỹ thuật tại đây."
       },
       "edge": {
         "reportTitle": "Khung báo cáo",
@@ -198,16 +199,16 @@
         "approvalSingle": "Phê duyệt một cấp",
         "approvalTwo": "Phê duyệt hai cấp",
         "approvalSingleDesc": "Một nhóm phê duyệt xem bản ghi và ra quyết định cuối cùng.",
-        "approvalTwoDesc": "Cấp đầu xem xét, sau đó chủ tổ chức ra quyết định cuối cùng.",
+        "approvalTwoDesc": "Cấp đầu xem xét, sau đó chủ organization ra quyết định cuối cùng.",
         "customProcess": "Quy trình tùy chỉnh (đã có)",
         "customProcessDesc": "Khối này dùng quy trình phê duyệt tùy chỉnh.",
         "firstLevelApprover": "Người duyệt cấp đầu",
         "approverRole": "Vai trò duyệt",
         "workspaceAdmin": "Quản trị workspace",
-        "orgOwner": "Chủ tổ chức",
+        "orgOwner": "Chủ organization",
         "member": "Thành viên",
-        "secondLevel": "Cấp hai: Chủ tổ chức (quyết định cuối).",
-        "approvalFlow": "Đã gửi → người duyệt cấp đầu → chủ tổ chức → ghi nhận quyết định",
+        "secondLevel": "Cấp hai: Chủ organization (quyết định cuối).",
+        "approvalFlow": "Đã gửi → người duyệt cấp đầu → chủ organization → ghi nhận quyết định",
         "apiUrl": "URL API",
         "credentialName": "Tên thông tin xác thực",
         "title": "Tiêu đề",
@@ -215,7 +216,7 @@
         "instructions": "Hướng dẫn",
         "eventsToSend": "Sự kiện gửi đi",
         "chooseEvent": "Chọn ít nhất một sự kiện. Khối webhook không hợp lệ nếu để trống.",
-        "webhookHint": "Chủ tổ chức cấu hình đích gửi và khóa ký. Khối này chọn sự kiện ứng dụng được phát.",
+        "webhookHint": "Chủ organization cấu hình đích gửi và khóa ký. Khối này chọn sự kiện ứng dụng được phát.",
         "additionalSettings": "Cấu hình bổ sung",
         "recipients": "Người nhận",
         "recordCreator": "Người tạo bản ghi",
@@ -387,7 +388,7 @@
           "advanced": "Nâng cao",
           "sla": "SLA",
           "message": "Nội dung",
-          "knowledge": "Tri thức",
+          "knowledge": "tài liệu",
           "assistant": "Trợ lý"
         },
         "protocol": "Giao thức",
@@ -438,9 +439,9 @@
         },
         "title": "Tiêu đề",
         "subject": "Tiêu đề email",
-        "graphExtraction": "Trích xuất đồ thị tri thức",
+        "graphExtraction": "Trích xuất đồ thị tài liệu",
         "instructions": "Hướng dẫn",
-        "knowledgeBaseBlock": "Cơ sở tri thức",
+        "knowledgeBaseBlock": "Cơ sở tài liệu",
         "credentialFormatMismatch": "Định dạng của thông tin xác thực này không được dùng ở đây."
       },
       "unknownParams": {
@@ -482,10 +483,10 @@
         "removeOption": "Xóa tùy chọn"
       },
       "knowledge": {
-        "project": "Đưa bản ghi vào cơ sở tri thức",
+        "project": "Đưa bản ghi vào cơ sở tài liệu",
         "titleField": "Trường tiêu đề",
         "fields": "Trường cần đưa vào",
-        "rbacWarning": "Đưa vào cơ sở tri thức yêu cầu quyền đọc cho chủ sở hữu tổ chức, quản trị viên không gian làm việc và thành viên."
+        "rbacWarning": "Đưa vào cơ sở tài liệu yêu cầu quyền đọc cho chủ sở hữu organization, quản trị viên không gian làm việc và thành viên."
       },
       "entityRbac": {
         "title": "Phân quyền thực thể",
@@ -505,7 +506,7 @@
         "delete": "Xóa",
         "approve": "Phê duyệt",
         "submit": "Gửi duyệt",
-        "orgOwner": "Chủ sở hữu tổ chức",
+        "orgOwner": "Chủ sở hữu organization",
         "workspaceAdmin": "Quản trị viên không gian làm việc",
         "member": "Thành viên",
         "emptyWarning": "Không ai được cấp quyền này.",
@@ -642,7 +643,7 @@
       "draftSourceImport": "Nhập",
       "draftSourceRemix": "Remix",
       "aiTitle": "Tạo draft mới từ mô tả",
-      "aiDescription": "Model soạn manifest chỉ dựa trên các mẫu Apache-2.0 có sẵn — không sử dụng dữ liệu của tổ chức. Draft chỉ được cài sau khi bạn xem lại trong composer.",
+      "aiDescription": "Model soạn manifest chỉ dựa trên các mẫu Apache-2.0 có sẵn — không sử dụng dữ liệu của organization. Draft chỉ được cài sau khi bạn xem lại trong composer.",
       "aiPrompt": "Mô tả quy trình",
       "aiGenerate": "Tạo draft",
       "aiGenerated": "Đã tạo draft — hãy xem lại trong composer.",
@@ -726,14 +727,16 @@
         "bizappsTitle": "Nền tảng BizApp",
         "bizappsText": "Cài ứng dụng nghiệp vụ và xem kho bản ghi.",
         "composerTitle": "Composer trực quan",
-        "composerText": "Thiết kế manifest hoặc sinh bản thảo từ câu lệnh."
+        "composerText": "Thiết kế manifest hoặc sinh bản thảo từ câu lệnh.",
+        "apiTitle": "Tham chiếu API",
+        "apiText": "Tra cứu API operation, xác thực và schema phản hồi."
       },
       "employeeBadge": "Trợ lý nhân viên",
       "employeePath": "Làm việc trong workspace mình thuộc về; tab và thao tác của app theo quyền được cấp.",
       "adminBadge": "Quản trị không gian làm việc",
-      "adminPath": "Dành cho Quản trị viên workspace quản lý thành viên, tài liệu và phê duyệt Cấp 1.",
-      "ownerBadge": "Chủ sở hữu tổ chức",
-      "ownerPath": "Toàn quyền quản trị cài đặt tổ chức, SLA, API key, marketplace và composer.",
+      "adminPath": "Dành cho Quản trị viên workspace quản lý thành viên, tài liệu và phê duyệt.",
+      "ownerBadge": "Chủ sở hữu organization",
+      "ownerPath": "Toàn quyền quản trị cài đặt organization, SLA, API key, marketplace và composer.",
       "documentsTitle": "Tài liệu",
       "documentsDescription": "Quản lý tải lên, theo dõi lập chỉ mục và mở nguồn kiến thức mà trợ lý sử dụng.",
       "playgroundTitle": "Kênh chat",
@@ -746,8 +749,25 @@
       "composerRelatedDescription": "Thiết kế app trực quan hoặc sinh bản thảo bằng AI.",
       "citationsTitle": "Trích dẫn đến từ tài liệu của bạn",
       "citationsText": "Câu trả lời dựa trên tài liệu liên kết về nguồn đã lập chỉ mục mà nó sử dụng, để người duyệt có thể mở nguồn chỉ với <code>một cú nhấp</code>.",
-      "coreFlowAlt": "Vòng đời tri thức OpenVie: tải tài liệu, lập chỉ mục bất đồng bộ và nhận câu trả lời kèm trích dẫn.",
-      "coreFlowCaption": "Vòng đời tài liệu: nạp tệp nguồn (PDF, DOCX, XLSX, CSV), vector hóa vào kho tri thức theo workspace và tạo trích dẫn cho các câu trả lời dựa trên tài liệu."
+      "coreFlowAlt": "Vòng đời tài liệu OpenVie: tải tài liệu, lập chỉ mục bất đồng bộ và nhận câu trả lời kèm trích dẫn.",
+      "coreFlowCaption": "Vòng đời tài liệu: nạp tệp nguồn (PDF, DOCX, XLSX, CSV), vector hóa vào kho tài liệu theo workspace và tạo trích dẫn cho các câu trả lời dựa trên tài liệu."
+    },
+    "apiOverview": {
+      "baseUrl": "Request sử dụng API origin đã cấu hình và các đường dẫn /api/v1 trong đặc tả.",
+      "authentication": "Các lệnh gọi được bảo vệ chấp nhận bearer token hoặc API key organization như tài liệu khai báo.",
+      "quickstart": "Bắt đầu bằng phiên hợp lệ hoặc machine key, sau đó gọi operation trong phần tham chiếu.",
+      "errors": "Kiểm tra cả mã HTTP và cấu trúc phản hồi lỗi."
+    },
+    "apiAuth": {
+      "bearer": "Gửi thông tin xác thực trong header Authorization bằng Bearer scheme.",
+      "session": "Phiên người dùng kế thừa workspace membership và quyền từ tài khoản đã đăng nhập.",
+      "machine": "API key dành cho tích hợp phía máy chủ và có thể được chủ organization thu hồi.",
+      "csrf": "Các request thay đổi trạng thái dùng cookie cần giá trị XSRF-TOKEN trong header X-XSRF-TOKEN."
+    },
+    "apiErrors": {
+      "envelope": "Phản hồi lỗi gồm mã máy đọc được, thông báo dễ hiểu và mã định danh request.",
+      "authorization": "Không cần tenant header; ngữ cảnh phân quyền lấy từ bearer token.",
+      "status": "Dùng mã phản hồi và schema được khai báo cho operation làm hợp đồng."
     },
     "gettingStarted": {
       "signInTitle": "Đăng nhập bằng email công ty",
@@ -812,43 +832,43 @@
     },
     "workflow": {
       "twoLevelTitle": "Luồng phê duyệt e-Office hai cấp",
-      "twoLevelBody": "Tài liệu tải lên được tự động tính điểm độ nhạy. Tài liệu thường chỉ trong workspace cần Quản trị viên workspace (Level 1) phê duyệt, còn tài liệu nhạy cảm hoặc đích chia sẻ/công khai sẽ tự động lên Chủ tổ chức (Level 2) phê duyệt.",
+      "twoLevelBody": "Tài liệu tải lên được tự động tính điểm độ nhạy. Tài liệu thường chỉ trong workspace cần Quản trị viên workspace (Level 1) phê duyệt, còn tài liệu nhạy cảm hoặc đích chia sẻ/công khai sẽ tự động lên Chủ organization (Level 2) phê duyệt.",
       "sensitivePolicyTip": "Chính sách độ nhạy dùng chung tự động rà quét các thuật ngữ bảo mật và tuyệt mật mà không truyền dữ liệu ra bên ngoài.",
       "claimTitle": "Tiếp nhận và xử lý tác vụ",
       "claimBody": "Người duyệt tiếp nhận các tác vụ chưa được phân công từ hộp thư phê duyệt (/approvals). Sau khi xem xét, chọn Phê duyệt, Từ chối (bắt buộc nêu lý do) hoặc Chuyển cấp.",
       "approveItem": "Phê duyệt: ghi nhận quyết định và kích hoạt delegate công bố hoặc webhook của quy trình.",
       "rejectItem": "Từ chối: trả hồ sơ về cho người tạo và bắt buộc có nhận xét.",
-      "escalateItem": "Chuyển cấp: chuyển tác vụ Cấp 1 lên Chủ sở hữu tổ chức; chỉ tác vụ Cấp 1 mới chuyển cấp được.",
-      "slaCap": "SLA được cấu hình theo tổ chức và giới hạn tối đa 14 ngày.",
+      "escalateItem": "Chuyển cấp: chuyển tác vụ Cấp 1 lên Chủ sở hữu organization; chỉ tác vụ Cấp 1 mới chuyển cấp được.",
+      "slaCap": "SLA được cấu hình theo organization và giới hạn tối đa 14 ngày.",
       "slaTitle": "Bộ đếm thời gian SLA: Nhắc nhở & Chuyển tiếp",
       "slaReminderText": "Nhắc nhở (mặc định 24h): ghi một bản ghi audit nhắc nhở cho tác vụ đang chờ; bộ đếm không gửi email.",
-      "slaEscalationText": "Tự động chuyển tiếp (mặc định 48h): Tự động chuyển giao tác vụ Level 1 bị quá hạn lên Chủ sở hữu tổ chức để giải quyết điểm nghẽn.",
+      "slaEscalationText": "Tự động chuyển tiếp (mặc định 48h): Tự động chuyển giao tác vụ Level 1 bị quá hạn lên Chủ sở hữu organization để giải quyết điểm nghẽn.",
       "rolesTitle": "Phân định quyền theo vai trò",
       "memberRoleTitle": "Thành viên (Member)",
       "memberRoleText": "Được nộp tài liệu vào quy trình duyệt và theo dõi tiến độ. Không được xử lý tác vụ duyệt và không thể sửa SLA.",
       "adminRoleTitle": "Quản trị viên (Workspace Admin)",
       "adminRoleText": "Được tiếp nhận và phê duyệt tác vụ Level 1, triển khai tệp BPMN XML tùy biến cho workspace và quản trị tài liệu.",
       "ownerRoleTitle": "Chủ sở hữu (Organization Owner)",
-      "ownerRoleText": "Toàn quyền sửa đổi cấu hình SLA tổ chức, phê duyệt các hồ sơ nhạy cảm Level 2 và quản lý BizApps.",
+      "ownerRoleText": "Toàn quyền sửa đổi cấu hình SLA organization, phê duyệt các hồ sơ nhạy cảm Level 2 và quản lý BizApps.",
       "approvalInboxTitle": "Hộp thư phê duyệt",
       "approvalInboxDescription": "Xem xét các tác vụ đang chờ xử lý, kiểm tra tài liệu và ghi nhận quyết định.",
       "approvalFlowAlt": "Quy trình phê duyệt tài liệu hai cấp kèm đồng hồ SLA.",
-      "approvalFlowCaption": "Quy trình nhiều giai đoạn: tài liệu luân chuyển từ người nộp qua Quản trị workspace (Cấp 1) tới Chủ sở hữu tổ chức (Cấp 2), với bộ đếm nhắc nhở và chuyển tiếp SLA tự động."
+      "approvalFlowCaption": "Quy trình nhiều giai đoạn: tài liệu luân chuyển từ người nộp qua Quản trị workspace (Cấp 1) tới Chủ sở hữu organization (Cấp 2), với bộ đếm nhắc nhở và chuyển tiếp SLA tự động."
     },
     "bizapps": {
       "introTitle": "BizApp là gì?",
       "introBody": "BizApp là ứng dụng nghiệp vụ khai báo chạy trực tiếp trên các headless service của OpenVie mà không đòi hỏi microservice hay backend riêng. Toàn bộ hành vi nằm trong một manifest JSON duy nhất theo hợp đồng đóng băng bizapp.v1: thực thể, khối thực thi, báo cáo khai báo, quyền theo vai trò và khung xem runtime.",
-      "introStructure": "Cài đặt sẽ đóng băng manifest, deploy quy trình phê duyệt (nếu khai báo) và phục vụ các khung xem runtime dưới đường dẫn /apps theo mỗi kind riêng biệt. Trợ lý AI có thể trả lời câu hỏi về bản ghi nhờ chiếu tri thức kèm trích dẫn.",
+      "introStructure": "Cài đặt sẽ đóng băng manifest, deploy quy trình phê duyệt (nếu khai báo) và phục vụ các khung xem runtime dưới đường dẫn /apps theo mỗi kind riêng biệt. Trợ lý AI có thể trả lời câu hỏi về bản ghi nhờ chiếu tài liệu kèm trích dẫn.",
       "topIdentity": "kind là mã duy nhất dạng chữ thường trong từng workspace; name chứa nhãn vi/en dùng làm tiêu đề; version bắt đầu từ 1 và tự tăng khi nâng cấp.",
       "topStorage": "jsonb là kho duy nhất trong bản build này: mọi app ghi vào bizapp_records. Contract vẫn giữ chỗ cho typed nhưng validator từ chối cho tới khi có bảng typed.",
       "topRbac": "Map khả năng → danh sách vai trò. Mặc định: đọc mở cho mọi vai trò, ghi/xoá/phê duyệt chỉ admin, submit rơi về write.",
-      "topEntities": "Mô hình dữ liệu: các trường string, number, boolean, enum, date, ref; kèm cài đặt chiếu tri thức và hook lifecycle.",
+      "topEntities": "Mô hình dữ liệu: các trường string, number, boolean, enum, date, ref; kèm cài đặt chiếu tài liệu và hook lifecycle.",
       "topBlocks": "Các khối thực thi/chức năng: approval_workitem, notify, webhook_out, external_call, report, knowledge_base, assistant. Các tab registry/form/timeline nằm trong ui.views.",
       "topUi": "Thứ tự khung xem runtime (registry:/form:/timeline:/report:/assistant:) và toạ độ layout canvas.",
       "topConversational": "Cụm từ gợi ý, mô tả ngắn và ví dụ cho từng action giúp trợ lý chọn đúng app và điền slot khi tin nhắn không nhắc tên kind.",
       "unknownKeysTitle": "Key ngoài hợp đồng bị từ chối",
       "unknownKeysBody": "Key không khai báo sẽ làm validation fail kèm gợi ý sửa (ví dụ maxLength bị từ chối với gợi ý dùng maxLen) thay vì bị bỏ qua âm thầm — bảo vệ cả bản thảo AI lẫn JSON tự tay sửa.",
-      "installBody": "Chỉ Chủ sở hữu tổ chức mở được /admin/apps — nơi chứa catalog (CRM, Booking, Signature Request, Leave Request, Expense Claim, Purchase Request, Asset Register, Vendor Register, Internal Service Desk + template công ty), app đã cài, bản thảo và kho xác thực. Thành viên khác chỉ thấy app đã cài tại /apps.",
+      "installBody": "Chỉ Chủ sở hữu organization mở được /admin/apps — nơi chứa catalog (CRM, Booking, Signature Request, Leave Request, Expense Claim, Purchase Request, Asset Register, Vendor Register, Internal Service Desk + template công ty), app đã cài, bản thảo và kho xác thực. Thành viên khác chỉ thấy app đã cài tại /apps.",
       "installInstall": "Cài đặt nhận templateRef platform:'<kind>' (ví dụ platform:crm), id template công ty, draftId hoặc manifest nội dòng; validate lại lần nữa lúc cài, nên bản thảo hợp lệ vẫn có thể bị từ chối minh bạch (không khớp hợp đồng, trùng kind, v.v.).",
       "installUpgrade": "Nâng cấp giữ đúng kind và storage, tự tăng version, giữ nguyên bản ghi và từ chối nếu xoá entity/field hoặc đổi kiểu trường.",
       "installUninstall": "Gỡ cài là thao tác mềm: app rời khỏi UI trong khi bản ghi và audit lịch sử vẫn còn.",
@@ -876,7 +896,7 @@
       "reportsSpec": "name/entity bắt buộc; title hiển thị; fields (list view); groupBy + metrics (count/sum/avg/min/max alias duy nhất); filters (eq ne in gt gte lt lte contains isnull, có thể dùng param runtime; contains chỉ cho field string); orderBy (chỉ field hoặc alias); limit 1..500 (mặc định 100).",
       "reportsAdmin": "Compiler luôn chèn org/tenant/app/entity + status='ACTIVE' và bind mọi giá trị bằng named parameter; bảng nguồn do storage layer quyết định.",
       "reportsExport": "Export registry in mọi bản ghi khớp danh sách (chỉ gồm bản ghi lưu trữ khi được chọn); export report in mọi cột/dòng của view. CSV là UTF-8 kèm BOM, quote toàn bộ, chặn công thức; Excel giữ số là số.",
-      "knowledgeTitle": "Chiếu tri thức cho trợ lý AI",
+      "knowledgeTitle": "Chiếu tài liệu cho trợ lý AI",
       "knowledgeBody": "Entity bật knowledge.project sẽ mirror từng bản ghi thành tài liệu Markdown (chỉ field khai báo, không pii) và sinh tài liệu digest theo mẫu bizapp__'<kind>'__digest.md, tổng hợp mọi report view dưới dạng bảng Markdown, debounce 30 giây.",
       "knowledgeTarget": "Chat chỉ truy hồi trong KB của chatbot phiên. Đặt config.knowledgeBaseId của installation về KB mặc định workspace (PATCH /bizapps/'{kind}'/config) rồi touch một bản ghi để chiếu lại đúng chỗ.",
       "knowledgeDebounce": "Digest được gộp nút cho mỗi (workspace, app); cài/gỡ không ghi tài liệu nên không làm các lượt chat đang stream gặp conflict revision.",
@@ -889,7 +909,7 @@
       "vaultOauth2": "client-credentials qua auth.oauth2 (tokenUrl https + credentialRef), cache token refresh ~80% TTL.",
       "vaultMqtt": "Kết nối MQTT broker bằng username/password; bắt buộc user.",
       "vaultHmac": "Secret ký lưu dưới định dạng hmac; mỗi request ký timestamp + body vào header (mặc định X-OpenVie-Signature / X-OpenVie-Timestamp).",
-      "vaultScoping": "Credential mặc định toàn tổ chức hoặc scope theo workspace; manifest tham chiếu bằng tên (credentialRef) và ưu tiên bản scope cho workspace đang chạy.",
+      "vaultScoping": "Credential mặc định toàn organization hoặc scope theo workspace; manifest tham chiếu bằng tên (credentialRef) và ưu tiên bản scope cho workspace đang chạy.",
       "vaultPem": "PEM private key bị từ chối đầy đủ — OpenVie không giữ khóa ký; quy trình ký điện tử delegate ra ngoài qua external_call.",
       "vaultEncKey": "Lưu secret yêu cầu BIZAPP_ENC_KEY (32 bytes base64); thiếu key/service trả 500 thay vì lưu plaintext.",
       "appsTitle": "Ứng dụng đã cài",
@@ -951,38 +971,38 @@
       "switchWorkspaceBody": "OpenVie cung cấp các workspace riêng biệt cho các phòng ban và dự án khác nhau. Bạn có thể chuyển đổi giữa các workspace mà bạn có quyền từ thanh menu điều hướng ở đầu trang bất cứ lúc nào.",
       "languageBody": "Để chuyển đổi giữa tiếng Việt và tiếng Anh, hãy chọn ngôn ngữ từ thanh điều hướng. Lựa chọn của bạn sẽ được lưu lại cho các phiên làm việc sau.",
       "workspaceDataNote": "Mọi tài liệu tải lên, cuộc trò chuyện và chỉ mục tìm kiếm đều được cô lập nghiêm ngặt theo workspace đang hoạt động.",
-      "recoverAccessBody": "Nếu quên mật khẩu hoặc mất quyền truy cập, hãy liên hệ Chủ sở hữu tổ chức. Họ có thể đặt lại mật khẩu tài khoản tổ chức hoặc cấp liên kết mời mới. Quản trị viên workspace quản lý thành viên trong workspace của mình.",
+      "recoverAccessBody": "Nếu quên mật khẩu hoặc mất quyền truy cập, hãy liên hệ Chủ sở hữu organization. Họ có thể đặt lại mật khẩu tài khoản organization hoặc cấp liên kết mời mới. Quản trị viên workspace quản lý thành viên trong workspace của mình.",
       "ssoRecoveryNote": "Đối với tài khoản SSO, việc đặt lại mật khẩu phải được thực hiện thông qua nhà cung cấp danh tính (IdP) của doanh nghiệp.",
       "memberDocLink": "Tài liệu tài khoản & thành viên",
-      "memberDocDesc": "Tìm hiểu cách Chủ sở hữu tổ chức tạo tài khoản và phân quyền workspace.",
+      "memberDocDesc": "Tìm hiểu cách Chủ sở hữu organization tạo tài khoản và phân quyền workspace.",
       "loginLink": "Đăng nhập OpenVie",
       "loginDesc": "Quay lại màn hình đăng nhập để đăng nhập hoặc chấp nhận lời mời."
     },
     "members": {
-      "orgAccountsBody": "OpenVie phân chia quyền truy cập thành hai tầng: Tài khoản tổ chức và Thành viên workspace. Tài khoản tổ chức xác lập danh tính của người dùng trên toàn công ty, trong khi thành viên workspace cấp quyền truy cập vào các tập tài liệu và luồng phê duyệt cụ thể.",
-      "roleOwnerTitle": "Chủ sở hữu tổ chức (ORG_OWNER)",
-      "roleOwnerText": "Toàn quyền quản trị tất cả workspace, cài đặt tổ chức, tài khoản thành viên, API key và marketplace/composer BizApp.",
+      "orgAccountsBody": "OpenVie phân chia quyền truy cập thành hai tầng: Tài khoản organization và Thành viên workspace. Tài khoản organization xác lập danh tính của người dùng trên toàn công ty, trong khi thành viên workspace cấp quyền truy cập vào các tập tài liệu và luồng phê duyệt cụ thể.",
+      "roleOwnerTitle": "Chủ sở hữu organization (ORG_OWNER)",
+      "roleOwnerText": "Toàn quyền quản trị tất cả workspace, cài đặt organization, tài khoản thành viên, API key và marketplace/composer BizApp.",
       "roleAdminTitle": "Quản trị viên workspace (WORKSPACE_ADMIN)",
-      "roleAdminText": "Quản lý thành viên, tài liệu và phê duyệt cấp 1 trong một workspace; không tạo được tài khoản tổ chức hay quản lý API key.",
+      "roleAdminText": "Quản lý thành viên, tài liệu và thực hiện phê duyệt trong một workspace; không tạo được tài khoản organization hay quản lý API key.",
       "roleMemberTitle": "Thành viên (MEMBER)",
       "roleMemberText": "Truy cập các workspace mà họ là thành viên.",
-      "createAccountBody": "Chỉ Chủ sở hữu tổ chức tạo tài khoản tổ chức, từ trang Quản trị tổ chức (/admin/organization).",
-      "createStep1": "Mở trang Quản trị tổ chức (/admin/organization) và nhấn nút 'Tạo người dùng'.",
-      "createStep2": "Điền email doanh nghiệp và họ tên đầy đủ. Tài khoản mới là MEMBER của tổ chức; vai trò workspace được gán riêng.",
+      "createAccountBody": "Chỉ Chủ sở hữu organization tạo tài khoản organization, từ trang Quản trị organization (/admin/organization).",
+      "createStep1": "Mở trang Quản trị organization (/admin/organization) và nhấn nút 'Tạo người dùng'.",
+      "createStep2": "Điền email doanh nghiệp và họ tên đầy đủ. Tài khoản mới là MEMBER của organization; vai trò workspace được gán riêng.",
       "createStep3": "Thiết lập mật khẩu ban đầu (form có thể tự sinh). Người dùng bắt buộc đổi mật khẩu ở lần đăng nhập đầu.",
-      "inviteWorkspaceBody": "Sau khi tạo tài khoản, Chủ sở hữu tổ chức gán tài khoản vào workspace từ trang Người dùng (/users); Quản trị viên workspace cũng có thể thêm tài khoản tổ chức hiện có vào workspace của mình tại đó.",
+      "inviteWorkspaceBody": "Sau khi tạo tài khoản, Chủ sở hữu organization gán tài khoản vào workspace từ trang Người dùng (/users); Quản trị viên workspace cũng có thể thêm tài khoản organization hiện có vào workspace của mình tại đó.",
       "inviteStep1": "Chuyển sang workspace đích rồi mở trang Người dùng (/users).",
       "inviteStep2": "Nhấn 'Thêm thành viên' và tìm kiếm người dùng theo tên hoặc email.",
       "inviteStep3": "Chọn vai trò trong workspace (WORKSPACE_ADMIN hoặc MEMBER) và xác nhận.",
-      "passwordStatusBody": "Chỉ Chủ sở hữu tổ chức được đặt lại mật khẩu, kích hoạt/vô hiệu hóa hoặc xóa tài khoản tổ chức; Quản trị viên workspace quản lý thành viên trong workspace của mình.",
-      "deactivateWarning": "Vô hiệu hóa tài khoản sẽ lập tức chặn đăng nhập nhưng vẫn giữ lại các tài liệu và nhật ký phê duyệt lịch sử do người dùng đó tạo.",
-      "adminOrgLink": "Trang quản trị tổ chức",
+      "passwordStatusBody": "Chỉ Chủ sở hữu organization được đặt lại mật khẩu, kích hoạt/vô hiệu hóa hoặc xóa tài khoản organization; Quản trị viên workspace quản lý thành viên trong workspace của mình.",
+      "deactivateWarning": "Vô hiệu hóa tài khoản sẽ lập tức chặn đăng nhập nhưng vẫn giữ lại các tài liệu và audit log phê duyệt lịch sử do người dùng đó tạo.",
+      "adminOrgLink": "Trang quản trị organization",
       "adminOrgDesc": "Quản lý tài khoản người dùng, lời mời và phân quyền.",
       "workspacesLink": "Quản lý không gian làm việc",
       "workspacesDesc": "Phân bổ thành viên và cấu hình quyền truy cập workspace."
     },
     "workspaces": {
-      "defaultWorkspaceBody": "Mỗi tổ chức OpenVie đều có một workspace mặc định (Chung). Workspace mặc định đóng vai trò là kho lưu trữ chung cho các tài liệu toàn công ty, quy trình thao tác chuẩn và hướng dẫn dùng chung.",
+      "defaultWorkspaceBody": "Mỗi organization OpenVie đều có một workspace mặc định (Chung). Workspace mặc định đóng vai trò là kho lưu trữ chung cho các tài liệu toàn công ty, quy trình thao tác chuẩn và hướng dẫn dùng chung.",
       "defaultWorkspaceNote": "Tài khoản do quản trị viên tạo và tài khoản tự đăng ký được vào workspace mặc định tự động; tài khoản nhận lời mời chỉ vào workspace được mời.",
       "visibilityBody": "Các workspace có thể được cấu hình ở chế độ Công khai (Public) hoặc Riêng tư (Private) tùy theo mức độ bảo mật của tài liệu chứa bên trong.",
       "publicVisibilityTitle": "Không gian làm việc công khai",
@@ -991,10 +1011,10 @@
       "privateVisibilityText": "Chỉ giới hạn cho các thành viên được mời đích danh. Cần thiết cho nhân sự, pháp chế, kiểm toán tài chính và chiến lược ban điều hành.",
       "lifecycleBody": "Workspace vận hành theo vòng đời: tạo mới, hoạt động, lưu trữ/khôi phục và purge theo retention có kiểm soát.",
       "lifecycleCreate": "Tạo mới: Đặt tên và chọn chế độ hiển thị (PUBLIC hoặc PRIVATE) khi thành lập phòng ban hoặc dự án mới.",
-      "lifecycleArchive": "Lưu trữ: soft-delete workspace. Workspace biến mất khỏi switcher và từ chối hoạt động mới; thành viên, tài liệu, bản ghi ứng dụng, kho tri thức và index vẫn được giữ. Workspace mặc định General không lưu trữ được; Chủ sở hữu tổ chức có thể khôi phục các workspace đã lưu trữ khác.",
+      "lifecycleArchive": "Lưu trữ: soft-delete workspace. Workspace biến mất khỏi switcher và từ chối hoạt động mới; thành viên, tài liệu, bản ghi ứng dụng, kho tài liệu và index vẫn được giữ. Workspace mặc định General không lưu trữ được; Chủ sở hữu organization có thể khôi phục các workspace đã lưu trữ khác.",
       "lifecycleDelete": "Purge: Không có nút xoá trong sản phẩm. Xoá cứng là runbook vận hành, tuân thủ retention window và chặn workspace đang bị giữ pháp lý.",
       "archiveWarning": "Lưu trữ có thể khôi phục; purge thì không. Dùng giữ pháp lý khi hồ sơ phải tồn tại quá retention window.",
-      "membershipBody": "Thành viên workspace tương tác với kho tri thức và luồng phê duyệt theo vai trò được gán trong workspace.",
+      "membershipBody": "Thành viên workspace tương tác với kho tài liệu và luồng phê duyệt theo vai trò được gán trong workspace.",
       "roleAdminNote": "WORKSPACE_ADMIN có quyền tải lên và quản lý tài liệu, phê duyệt hồ sơ Cấp 1 và quản lý thành viên workspace.",
       "roleMemberNote": "MEMBER có quyền đặt câu hỏi trong bảng trò chuyện, xem trích dẫn và nộp tài liệu phê duyệt.",
       "documentsLink": "Tài liệu quản lý tài liệu",
@@ -1003,11 +1023,11 @@
       "workspacesAdminDesc": "Tạo mới, cấu hình và giám sát các workspace của bạn."
     },
     "settings": {
-      "orgProfileBody": "Trang này hiển thị tên tổ chức ở chế độ chỉ đọc; hồ sơ tổ chức được tạo lúc thiết lập và bản build này không có trình sửa hồ sơ.",
-      "orgProfileTip": "Chỉ Chủ sở hữu tổ chức mở được trang này. Quản trị viên workspace quản lý thành viên trong workspace của mình.",
+      "orgProfileBody": "Trang này hiển thị tên organization ở chế độ chỉ đọc; hồ sơ organization được tạo lúc thiết lập và bản build này không có trình sửa hồ sơ.",
+      "orgProfileTip": "Chỉ Chủ sở hữu organization mở được trang này. Quản trị viên workspace quản lý thành viên trong workspace của mình.",
       "selfRegBody": "Công tắc tự đăng ký kiểm soát việc người dùng mới có thể tự đăng ký tài khoản qua trang /register công khai hay không.",
       "selfRegEnabled": "Khi bật, người dùng có thể tự tạo tài khoản từ trang /register công khai mà không cần lời mời.",
-      "selfRegDisabled": "Khi tắt, hệ thống chỉ nhận lời mời: Chủ sở hữu tổ chức tạo tài khoản trực tiếp hoặc Quản trị viên workspace gửi lời mời vào workspace.",
+      "selfRegDisabled": "Khi tắt, hệ thống chỉ nhận lời mời: Chủ sở hữu organization tạo tài khoản trực tiếp hoặc Quản trị viên workspace gửi lời mời vào workspace.",
       "selfRegSecurity": "Đối với môi trường doanh nghiệp, hãy giữ tự đăng ký tắt và cấp tài khoản qua SSO hoặc lời mời của quản trị viên.",
       "emailChannelsBody": "OpenVie dùng kênh email SMTP để gửi thư mời workspace, thông báo tạo tài khoản/thêm thành viên và thông báo quyết định phê duyệt. Mật khẩu được quản trị viên chia sẻ ngoài kênh, không gửi qua email.",
       "smtpFieldHost": "Máy chủ và cổng SMTP, thường là cổng 587 (ví dụ: smtp.sendgrid.net:587).",
@@ -1016,14 +1036,14 @@
       "testEmailTip": "Sử dụng nút 'Gửi email thử nghiệm' trong trang cài đặt để kiểm tra thông số SMTP và kết nối gửi thư ngay lập tức.",
       "authLink": "Tài liệu xác thực & phiên làm việc",
       "authDesc": "Xem lại các tùy chọn đăng nhập, chính sách mật khẩu và tích hợp SSO.",
-      "settingsConsoleLink": "Trang cài đặt tổ chức",
+      "settingsConsoleLink": "Trang cài đặt organization",
       "settingsConsoleDesc": "Cấu hình tự đăng ký và gửi email SMTP."
     },
     "apiKeys": {
       "whenBody": "OpenVie cung cấp kiến trúc headless, cho phép các ứng dụng nội bộ, chatbot tùy biến, cầu nối CRM, bot tác nghiệp và công cụ BI tương tác trực tiếp với Q&A tài liệu, chat và dữ liệu BizApp qua REST API mà không cần sử dụng giao diện web.",
       "whenTip": "Sử dụng API key cho các tích hợp giữa máy với máy (M2M). Đối với người dùng tương tác trực tiếp, hãy luôn xác thực bằng phiên web tiêu chuẩn hoặc SSO.",
-      "createBody": "Chủ sở hữu tổ chức có thể tạo API key từ trang Quản trị tổ chức (/admin/organization/api-keys). Mỗi khóa gắn với một workspace duy nhất và một vai trò (WORKSPACE_ADMIN hoặc MEMBER). Giao diện chỉ có tên, workspace, vai trò và ngày hết hạn; API còn nhận scopes tùy chọn để giới hạn khóa theo app hoặc entity BizApp.",
-      "createFigureAlt": "Hộp thoại tạo API key trong trang quản trị tổ chức.",
+      "createBody": "Chủ sở hữu organization có thể tạo API key từ trang Quản trị organization (/admin/organization/api-keys). Mỗi khóa gắn với một workspace duy nhất và một vai trò (WORKSPACE_ADMIN hoặc MEMBER). Giao diện chỉ có tên, workspace, vai trò và ngày hết hạn; API còn nhận scopes tùy chọn để giới hạn khóa theo app hoặc entity BizApp.",
+      "createFigureAlt": "Hộp thoại tạo API key trong trang quản trị organization.",
       "createFigureCaption": "Hộp thoại tạo API key: nhập tên khóa mô tả, chọn workspace liên kết, phân quyền vai trò và ngày hết hạn tùy chọn.",
       "paramName": "Tên mô tả cho ứng dụng tích hợp (ví dụ: 'Cầu nối CRM nội bộ'). Tối đa 120 ký tự.",
       "paramWorkspace": "Mã định danh workspace đích mà khóa này được quyền truy cập tài liệu, phiên chat và dữ liệu BizApp.",
@@ -1044,7 +1064,7 @@
       "call3Title": "3. Gửi tin nhắn và nhận câu trả lời có trích dẫn (chế độ JSON)",
       "firstCallsBizAppTip": "Khi ghi dữ liệu BizApp, gửi Idempotency-Key cho create và If-Match cho patch; xem tài liệu BizApps để biết quy tắc replay và xung đột.",
       "apiKeysConsoleLink": "Trang quản trị API Key",
-      "apiKeysConsoleDesc": "Tạo và quản lý các khóa API máy cho tổ chức của bạn.",
+      "apiKeysConsoleDesc": "Tạo và quản lý các khóa API máy cho organization của bạn.",
       "playgroundLink": "Bảng trò chuyện",
       "playgroundDesc": "Thử nghiệm đặt câu hỏi trực tiếp trước khi tích hợp vào ứng dụng."
     }
@@ -1094,6 +1114,8 @@
       "redirectingToSso": "Đang chuyển đến SSO…",
       "noAccount": "Chưa có tài khoản?",
       "createAccount": "Tạo tài khoản",
+      "noOrganization": "Chưa có organization trên OpenVie?",
+      "createOrganization": "Tạo organization dùng thử",
       "provisioned": "Tài khoản do quản trị viên không gian làm việc cấp phát."
     },
     "invitation": {
@@ -1178,8 +1200,8 @@
       "executing": "Đang thực thi...",
       "executed": "Đã thực thi thành công",
       "failed": "Thực thi thất bại",
-      "denied": "Từ chối quyền (Yêu cầu Chủ tổ chức)",
-      "onlyOwnerCanExecute": "Chỉ chủ tổ chức mới có quyền cài đặt hoặc gỡ ứng dụng.",
+      "denied": "Từ chối quyền (Yêu cầu Chủ organization)",
+      "onlyOwnerCanExecute": "Chỉ chủ organization mới có quyền cài đặt hoặc gỡ ứng dụng.",
       "recordCreateTitle": "Tạo bản ghi mới",
       "recordCreateConfirm": "Xác nhận tạo",
       "recordUpdateTitle": "Cập nhật bản ghi",
@@ -1212,7 +1234,7 @@
     "scopeTriggerAll": "Chọn tài liệu",
     "scopeTriggerCount": "{count} tài liệu",
     "scopeDialogTitle": "Chọn tài liệu để trò chuyện",
-    "scopeDialogDescription": "AI sẽ trả lời dựa trên các tài liệu được chọn ({count} tài liệu tối đa). Bỏ chọn hết để dùng toàn bộ cơ sở tri thức.",
+    "scopeDialogDescription": "AI sẽ trả lời dựa trên các tài liệu được chọn ({count} tài liệu tối đa). Bỏ chọn hết để dùng toàn bộ cơ sở tài liệu.",
     "scopeSearchPlaceholder": "Tìm theo tên tệp…",
     "scopeEmpty": "Không có tài liệu nào khớp.",
     "scopeClose": "Đóng",
@@ -1257,7 +1279,7 @@
     "namePlaceholder": "Hệ thống CRM nội bộ",
     "workspace": "Workspace",
     "workspacePlaceholder": "Chọn workspace",
-    "workspaceHint": "Khóa chỉ hoạt động trong workspace này: sessions, kho tri thức và quyền đều dựa trên workspace đó — chọn đúng nơi app tích hợp sẽ truy vấn.",
+    "workspaceHint": "Khóa chỉ hoạt động trong workspace này: sessions, kho tài liệu và quyền đều dựa trên workspace đó — chọn đúng nơi app tích hợp sẽ truy vấn.",
     "role": "Vai trò của khóa",
     "roleHint": "MEMBER đủ cho đọc chat và tải tài liệu; WORKSPACE_ADMIN chỉ khi app cần quản trị thành viên.",
     "roles": {
@@ -1310,7 +1332,7 @@
     "description": "Quản lý thành viên của không gian làm việc này.",
     "retry": "Thử lại",
     "empty": "Chưa có thành viên",
-    "emptyDescription": "Thêm một thành viên tổ chức hiện có để bắt đầu.",
+    "emptyDescription": "Thêm một thành viên organization hiện có để bắt đầu.",
     "validEmail": "Nhập địa chỉ email hợp lệ",
     "roleUpdated": "Đã cập nhật vai trò",
     "confirmDeactivate": "Vô hiệu hóa {name}? Người này sẽ bị đăng xuất ngay.",
@@ -1321,8 +1343,8 @@
     "deactivate": "Vô hiệu hóa",
     "reactivate": "Kích hoạt lại",
     "removeFromWorkspace": "Xóa khỏi nhóm",
-    "removeFromWorkspaceHint": "Xóa thành viên khỏi không gian làm việc hiện tại (tài khoản vẫn ở lại tổ chức)",
-    "confirmRemove": "Xóa {name} khỏi không gian làm việc này? Tài khoản của họ vẫn ở lại tổ chức.",
+    "removeFromWorkspaceHint": "Xóa thành viên khỏi không gian làm việc hiện tại (tài khoản vẫn ở lại organization)",
+    "confirmRemove": "Xóa {name} khỏi không gian làm việc này? Tài khoản của họ vẫn ở lại organization.",
     "memberRemoved": "Đã xóa thành viên khỏi không gian làm việc",
     "cancel": "Hủy",
     "emailAddress": "Địa chỉ email",
@@ -1358,24 +1380,24 @@
     "addMember": "Thêm thành viên",
     "tabs": {
       "workspace": "Thành viên không gian làm việc",
-      "organization": "Thành viên tổ chức"
+      "organization": "Thành viên organization"
     },
     "createUser": "Tạo người dùng",
-    "createUserTitle": "Tạo người dùng tổ chức",
+    "createUserTitle": "Tạo người dùng organization",
     "fullName": "Họ và tên",
     "initialPassword": "Mật khẩu",
     "initialPasswordHint": "Người dùng phải đổi mật khẩu này ở lần đăng nhập đầu tiên.",
     "generatePassword": "Tạo mật khẩu",
     "showPassword": "Hiện mật khẩu",
     "hidePassword": "Ẩn mật khẩu",
-    "existingMemberHint": "Người dùng phải có sẵn tài khoản trong tổ chức này.",
+    "existingMemberHint": "Người dùng phải có sẵn tài khoản trong organization này.",
     "addMultipleMembersHint": "Nhập hoặc dán email (cách nhau bởi dấu phẩy hoặc khoảng trắng), hoặc chọn từ danh sách gợi ý.",
     "addMorePlaceholder": "Nhập thêm thành viên...",
     "membersAddedCount": "Đã thêm {count} thành viên vào không gian làm việc",
     "suggestLoading": "Đang tìm…",
-    "suggestEmpty": "Không có người phù hợp trong tổ chức này",
-    "organizationDescription": "Quản lý tất cả tài khoản trong tổ chức này.",
-    "orgRole": "Vai trò tổ chức",
+    "suggestEmpty": "Không có người phù hợp trong organization này",
+    "organizationDescription": "Quản lý tất cả tài khoản trong organization này.",
+    "orgRole": "Vai trò organization",
     "userCreated": "Đã tạo tài khoản người dùng",
     "orgRoles": {
       "owner": "Chủ sở hữu",
@@ -1430,7 +1452,7 @@
     "deleteFile": "Xóa {fileName}",
     "filesSelected": "Đã chọn {count} tệp. Chọn đối tượng có thể dùng chúng trong câu trả lời.",
     "deleteTitle": "Xóa tài liệu?",
-    "deleteDescription": "sẽ bị xóa vĩnh viễn cùng toàn bộ tri thức đã lập chỉ mục. Không thể hoàn tác thao tác này.",
+    "deleteDescription": "sẽ bị xóa vĩnh viễn cùng toàn bộ tài liệu đã lập chỉ mục. Không thể hoàn tác thao tác này.",
     "deleteDocument": "Xóa tài liệu",
     "statuses": {
       "uploading": "Đang tải lên",
@@ -1480,7 +1502,7 @@
     "emptyInbox": "Không có yêu cầu phê duyệt nào đang chờ bạn.",
     "emptySubmissions": "Chưa có yêu cầu phê duyệt.",
     "levelOne": "Cấp 1 · Quản trị không gian",
-    "levelTwo": "Cấp 2 · Chủ sở hữu tổ chức",
+    "levelTwo": "Cấp 2 · Chủ sở hữu organization",
     "claimed": "Đã nhận",
     "unclaimed": "Đang chờ",
     "claim": "Nhận xử lý",
@@ -1497,14 +1519,14 @@
     "fallback": {
       "load": "Không thể tải yêu cầu phê duyệt",
       "action": "Không thể cập nhật phê duyệt",
-      "log": "Không thể tải nhật ký phê duyệt"
+      "log": "Không thể tải audit log phê duyệt"
     },
-    "viewLog": "Xem nhật ký",
+    "viewLog": "Xem audit log",
     "viewRecord": "Xem bản ghi",
     "recordTitle": "Thông tin bản ghi",
     "recordEmpty": "Bản ghi không có trường nào để hiển thị.",
     "close": "Đóng",
-    "logTitle": "Nhật ký phê duyệt",
+    "logTitle": "Audit log phê duyệt",
     "logEmpty": "Chưa có sự kiện phê duyệt nào.",
     "reasonLabel": "Lý do",
     "selfDecision": "Người nộp tự quyết định",
@@ -1570,13 +1592,13 @@
   "Setup": {
     "tagline": "AI dựa trên tài liệu cho đội ngũ của bạn",
     "title": "Thiết lập OpenVie",
-    "description": "Tạo tổ chức và tài khoản chủ sở hữu. Người hoàn tất đầu tiên sẽ sở hữu bản cài đặt.",
-    "organizationName": "Tên tổ chức",
+    "description": "Tạo organization và tài khoản chủ sở hữu. Người hoàn tất đầu tiên sẽ sở hữu bản cài đặt.",
+    "organizationName": "Tên organization",
     "ownerName": "Họ tên của bạn",
     "ownerEmail": "Email chủ sở hữu",
     "password": "Mật khẩu",
     "confirmPassword": "Xác nhận mật khẩu",
-    "allowSelfRegistration": "Cho phép tự đăng ký trong tổ chức này",
+    "allowSelfRegistration": "Cho phép tự đăng ký trong organization này",
     "showPassword": "Hiện mật khẩu",
     "hidePassword": "Ẩn mật khẩu",
     "submit": "Kích hoạt bản cài đặt",
@@ -1593,11 +1615,275 @@
   },
   "Register": {
     "title": "Tạo tài khoản của bạn",
-    "description": "Tham gia tổ chức và bắt đầu đặt câu hỏi.",
+    "description": "Tham gia organization và bắt đầu đặt câu hỏi.",
     "submitting": "Đang tạo tài khoản...",
     "submit": "Tạo tài khoản",
     "haveAccount": "Đã có tài khoản?",
     "fallback": "Đăng ký thất bại. Vui lòng thử lại."
+  },
+  "RegisterOrg": {
+    "tagline": "Khởi tạo organization OpenVie DX-OS độc lập chỉ trong vài giây",
+    "badge": "Đa organization · 1 Email = 1 Organization riêng",
+    "title": "Tạo organization dùng thử",
+    "description": "Tự động khởi tạo organization cô lập, không gian làm việc mặc định General, cơ sở tài liệu, trợ lý AI và quyền chủ sở hữu ORG_OWNER.",
+    "organizationName": "Tên organization / doanh nghiệp",
+    "organizationPlaceholder": "VD: Công ty Cổ phần Công nghệ Số Việt",
+    "fullNamePlaceholder": "Họ và tên của bạn",
+    "passwordHint": "Từ 12–128 ký tự. Không chấp nhận mật khẩu mặc định môi trường phát triển.",
+    "submit": "Tạo organization dùng thử",
+    "submitting": "Đang khởi tạo organization…",
+    "haveAccount": "Đã có tài khoản?",
+    "backHome": "Quay lại trang giới thiệu",
+    "fallback": "Không thể tạo organization mới. Vui lòng thử lại.",
+    "validation": {
+      "orgRequired": "Vui lòng nhập tên organization hoặc doanh nghiệp",
+      "passwordMaxLength": "Mật khẩu không được vượt quá 128 ký tự",
+      "devPasswordDisallowed": "Không được sử dụng mật khẩu phát triển mặc định"
+    }
+  },
+  "Landing": {
+    "nav": {
+      "badge": "OLP 2026 · DX-OS",
+      "architecture": "Cách hoạt động",
+      "capabilities": "Năng lực",
+      "hpdi": "Mô hình H-P-D-I",
+      "docs": "Tài liệu",
+      "selfHost": "Tự triển khai",
+      "why": "Tại sao",
+      "process": "Quy trình",
+      "roles": "Vai trò",
+      "openSource": "Mã nguồn mở",
+      "faq": "FAQ",
+      "dark": "Tối",
+      "light": "Sáng",
+      "switchDark": "Chuyển sang giao diện tối",
+      "switchLight": "Chuyển sang giao diện sáng"
+    },
+    "cta": {
+      "createOrg": "Tạo organization",
+      "createOrgShort": "Dùng thử",
+      "signIn": "Đăng nhập",
+      "viewSource": "Xem mã nguồn"
+    },
+    "hero": {
+      "eyebrow": "Mã nguồn mở · DX-OS · OLP 2026",
+      "titleStart": "Framework xây dựng ứng dụng doanh nghiệp.",
+      "titleHighlight": "Tăng cường chuyển đổi số.",
+      "description": "Trong thời đại chuyển đổi số, doanh nghiệp thường có hai lựa chọn: mua nhiều phần mềm rời rạc, hoặc mua một bộ phần mềm khổng lồ. Cách nào cũng dẫn tới dữ liệu phân mảnh hoặc lệ thuộc vào một nhà cung cấp duy nhất. OpenVie chọn cách thứ ba: một lõi mở dùng chung, ba tầng rõ ràng. Cho phép doanh nghiệp tự lắp ráp, xây dựng ứng dụng, và toàn quyền kiểm soát dữ liệu.",
+      "scrollCue": "Xem 9 ứng dụng",
+      "trust": {
+        "apache": "Mã nguồn mở Apache-2.0",
+        "isolated": "Dữ liệu tách biệt theo workspace",
+        "instant": "Tự triển khai hoặc dùng bản demo"
+      }
+    },
+    "bizapps": {
+      "eyebrow": "Kho ứng dụng",
+      "title": "Chín ứng dụng có sẵn.",
+      "description": "CRM, đặt lịch, nghỉ phép, tạm ứng, mua sắm, tài sản, nhà cung cấp, hỗ trợ nội bộ và ký số. Cài xong là dùng, không cần viết code.",
+      "custom": "Hoặc tự dựng app riêng — ví dụ một app IoT nhận dữ liệu MQTT.",
+      "scroll": "Cuộn để xem ví dụ",
+      "composer": {
+        "eyebrow": "Composer",
+        "title": "App IOT giám sát nhiệt độ phòng máy, mà không cần backend riêng.",
+        "description": "Nhận dữ liệu MQTT từ cảm biến phòng máy, lưu vào entity và dựng báo cáo — tất cả trong headless core của OpenVie.",
+        "cta": "Mở composer",
+        "copy": "Sao chép manifest",
+        "copied": "Đã sao chép",
+        "note": "Manifest hợp lệ · Cài đặt là dùng."
+      }
+    },
+    "why": {
+      "eyebrow": "Tại sao OpenVie?",
+      "title": "Một lõi duy nhất.",
+      "description": "Ba tầng: lõi dịch vụ dùng chung, không gian H-P-D-I và ứng dụng khai báo. Phần ổn định nằm dưới, phần thay đổi nằm trên. Thêm nghiệp vụ mới chỉ là thêm file cấu hình.",
+      "items": {
+        "core": {
+          "title": "Xây một lần, chạy nhiều nghiệp vụ",
+          "description": "Đăng nhập, phân quyền, API, dữ liệu, quy trình và audit log nằm ở một nơi. Ứng dụng mới dùng lại lõi, không dựng backend riêng."
+        },
+        "responsibility": {
+          "title": "Quy trình rõ người chịu trách nhiệm",
+          "description": "Duyệt 1–2 cấp, nhắc hạn và chuyển cấp; mọi bước ghi tên người thực hiện. Người gửi không thể tự duyệt đơn của mình."
+        },
+        "ai": {
+          "title": "AI trả lời có nguồn, đúng quyền",
+          "description": "Trợ lý trả lời kèm trích dẫn và chỉ đọc tài liệu trong phạm vi quyền hạn; không tự duyệt hay tự cài ứng dụng."
+        },
+        "lockIn": {
+          "title": "Không lệ thuộc nhà cung cấp",
+          "description": "Mã nguồn mở Apache-2.0, tự triển khai trên hạ tầng của bạn; không phụ thuộc một nhà cung cấp nào."
+        }
+      }
+    },
+    "process": {
+      "eyebrow": "Quy trình",
+      "title": "Từ tiếp nhận đến quyết định, gọn trong một luồng.",
+      "description": "Bốn bước đi qua H-P-D-I: nhân viên làm việc trong workspace, quy trình chuẩn hóa, trace dữ liệu dễ dàng, và AI chỉ trả lời khi có nguồn.",
+      "items": {
+        "start": {
+          "title": "Khởi tạo",
+          "description": "Tự self-host hoặc dùng bản demo. Bản self-host mặc định chỉ chạy trên một organization. Rồi sau đó tạo organization cùng người dùng mới."
+        },
+        "declare": {
+          "title": "Khai báo ứng dụng",
+          "description": "Chọn mẫu hoặc tự viết manifest cho biểu mẫu, danh sách, báo cáo và luồng duyệt. Cài xong là dùng được, không cần xây dựng backend riêng."
+        },
+        "approve": {
+          "title": "Phê duyệt",
+          "description": "Gửi bản ghi hoặc tài liệu vào luồng 1–2 cấp. Người duyệt nhận việc theo vai trò; quá hạn thì có thông báo và chuyển cấp."
+        },
+        "ask": {
+          "title": "Hỏi và kiểm chứng",
+          "description": "Hỏi tài liệu hoặc dữ liệu ứng dụng. Câu trả lời kèm trích dẫn và chỉ nằm trong phạm vi quyền hạn."
+        }
+      },
+      "note": "Cùng một lõi: đăng nhập, dữ liệu, quy trình và audit log."
+    },
+    "roles": {
+      "eyebrow": "Vai trò",
+      "title": "Phân quyền rõ ràng.",
+      "description": "Hệ thống kiểm tra quyền ở mọi yêu cầu, ngay tại máy chủ. Ai làm gì, ai duyệt gì, nhật ký kiểm toán đều ghi lại.",
+      "items": {
+        "owner": {
+          "title": "Chủ organization",
+          "description": "Quản trị organization, cài ứng dụng, cấu hình quy trình, quản lý thành viên và API key.",
+          "point1": "Cài BizApp từ kho mẫu hoặc manifest.",
+          "point2": "Duyệt cấp cuối khi quy trình cần đến chủ organization."
+        },
+        "admin": {
+          "title": "Quản trị workspace",
+          "description": "Quản lý thành viên và kho tài liệu của workspace. Duyệt tài liệu thông thường.",
+          "point1": "Duyệt các tài liệu không nhạy cảm.",
+          "point2": "Theo dõi công việc và báo cáo trong workspace."
+        },
+        "member": {
+          "title": "Thành viên",
+          "description": "Làm việc trong workspace được cấp: tạo bản ghi, gửi duyệt, hỏi tài liệu.",
+          "point1": "Tạo và cập nhật bản ghi trong ứng dụng.",
+          "point2": "Gửi yêu cầu duyệt và theo dõi trạng thái."
+        }
+      },
+      "aiNote": "AI không phải một vai trò. Trợ lý chỉ đọc tài liệu trong phạm vi quyền hạn, trả lời kèm nguồn; không tự duyệt hay tự cài ứng dụng."
+    },
+    "openSource": {
+      "eyebrow": "Mã nguồn mở",
+      "title": "Kiến trúc và cam kết mã nguồn mở.",
+      "description": "Ba tầng, giấy phép Apache 2.0, một chuẩn vận hành. Mã nguồn nằm trong repo công khai.",
+      "architecture": {
+        "title": "Kiến trúc 3 tầng rõ ràng",
+        "tier3": "Tầng 3 · Ứng dụng khai báo",
+        "tier2": "Tầng 2 · Không gian H-P-D-I",
+        "tier1": "Tầng 1 · Lõi dịch vụ & hạ tầng",
+        "note": "Tự triển khai bằng Docker Compose; mặc định chạy trên một organization."
+      },
+      "license": {
+        "title": "Giấy phép mã nguồn mở",
+        "mark": "Apache 2.0",
+        "description": "Dùng, sửa, tự vận hành hoặc cung cấp dịch vụ; giữ NOTICE và ghi nguồn theo giấy phép."
+      },
+      "standards": {
+        "title": "Chuẩn vận hành doanh nghiệp",
+        "description": "Đăng nhập một lần, ba vai trò, audit log bất biến và quy trình 1–2 cấp."
+      },
+      "cta": "Xem trên GitHub",
+      "note": "Bản dự thi OLP 2026 thêm chế độ đa organization: mỗi email một organization riêng. Bản self-host mặc định chạy trên một organization."
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Câu hỏi thường gặp.",
+      "description": "Những câu hay gặp trước khi bạn tự triển khai hoặc dùng bản demo.",
+      "items": {
+        "one": {
+          "question": "OpenVie là gì?",
+          "answer": "Một framework mã nguồn mở để xây và vận hành ứng dụng nội bộ trên một lõi chung: đăng nhập, API, dữ liệu, quy trình và tài liệu."
+        },
+        "two": {
+          "question": "Tôi có thể tự triển khai không?",
+          "answer": "Có. Repo có Docker Compose, Makefile và hướng dẫn cài đặt; bản self-host mặc định chạy trên một organization."
+        },
+        "four": {
+          "question": "AI có tự duyệt hoặc tự cài ứng dụng không?",
+          "answer": "Không. AI chỉ phác thảo manifest hoặc trả lời trong phạm vi quyền, kèm trích dẫn. Quyền quyết định vẫn thuộc về người dùng."
+        },
+        "five": {
+          "question": "Dữ liệu của tôi có bị khóa không?",
+          "answer": "Không. Bạn tự chạy hạ tầng; dữ liệu nằm trong PostgreSQL và SeaweedFS của bạn; giấy phép mã nguồn Apache-2.0."
+        },
+        "six": {
+          "question": "Đóng góp thế nào?",
+          "answer": "Tạo issue hoặc pull request trên GitHub; đọc CONTRIBUTING và OPEN_SOURCE trước khi sửa hợp đồng API hoặc cách ly dữ liệu giữa các organization."
+        }
+      }
+    },
+    "capabilities": {
+      "eyebrow": "Đã chạy được",
+      "title": "Bốn việc bạn có thể kiểm tra ngay.",
+      "description": "Đây không phải mockup. Từng luồng dưới đây chạy end-to-end trong bản phát hành hiện tại: đăng ký organization, cài ứng dụng, gửi duyệt, hỏi tài liệu và nhận trích dẫn.",
+      "items": {
+        "bizapps": {
+          "badge": "9 mẫu có sẵn",
+          "title": "Lắp một ứng dụng trong vài phút",
+          "description": "Chọn mẫu như đơn xin nghỉ phép, mua sắm hay CRM; sửa trường dữ liệu, người duyệt và báo cáo; cài đặt là dùng được. Không viết backend, không chạy migration.",
+          "point1": "Chín mẫu: CRM, đặt lịch, nghỉ phép, tạm ứng, mua sắm, tài sản, nhà cung cấp, helpdesk và yêu cầu chữ ký.",
+          "point2": "Thiết kế trên canvas hoặc sửa manifest. AI chỉ phác thảo; người có quyền quyết định cài đặt."
+        },
+        "workflow": {
+          "badge": "Duyệt 1–2 cấp",
+          "title": "Phê duyệt có hạn, có dấu vết",
+          "description": "Gửi tài liệu hoặc bản ghi vào luồng duyệt; người duyệt nhận việc theo vai trò; quá hạn thì nhắc và chuyển cấp. Mọi bước được ghi lại.",
+          "point1": "Người gửi không tự duyệt đơn của mình. Ngoại lệ duy nhất là chủ organization, và được ghi rõ trong audit log.",
+          "point2": "Quyết định cuối cùng ghi thẳng vào hồ sơ, kèm người duyệt và thời điểm."
+        },
+        "rag": {
+          "badge": "Trả lời kèm nguồn",
+          "title": "Hỏi tài liệu, nhận câu trả lời có trang nguồn",
+          "description": "Tải PDF, DOCX, bảng tính, Markdown hoặc HTML vào kho tài liệu của workspace. Câu trả lời kèm trích dẫn; quyền tài liệu được kiểm tra trước khi trả lời.",
+          "point1": "Tìm theo nghĩa, theo từ khóa và theo đồ thị; có thể bật rerank. Tài liệu quét ảnh dùng OCR khi cần.",
+          "point2": "Trợ lý cũng trả lời trên dữ liệu ứng dụng khi bật knowledge.project."
+        },
+        "multiOrg": {
+          "badge": "Mở rộng OLP 2026",
+          "title": "Bản demo",
+          "description": "Phần mở rộng của bản dự thi: mỗi email tạo một organization riêng, có không gian làm việc, kho tài liệu và trợ lý. Bản mã nguồn mở tự triển khai mặc định chạy trên một organization.",
+          "point1": "Mỗi email nhận một organization riêng, không gian General, kho tài liệu và trợ lý; không thấy dữ liệu của organization khác.",
+          "point2": "Ba vai trò: chủ organization, quản trị không gian làm việc, thành viên. Quyền được kiểm tra lại ở mỗi yêu cầu."
+        }
+      }
+    },
+    "hpdi": {
+      "eyebrow": "Con đường trưởng thành",
+      "title": "H-P-D-I: từ thao tác thủ công đến quyết định có nguồn.",
+      "description": "H-P-D-I là chuỗi bốn bước trưởng thành: con người làm việc trên môi trường số, quy trình được chuẩn hóa, dữ liệu đủ tốt để ra quyết định, rồi mới đến AI. OpenVie giữ đúng thứ tự đó — không nhảy sang AI khi quy trình và dữ liệu còn mơ hồ.",
+      "items": {
+        "human": {
+          "title": "H — Con người",
+          "question": "Ai đang làm việc, và việc gì đang chờ?",
+          "answer": "Mỗi người có một không gian làm việc, hộp thư nhiệm vụ và quyền hạn rõ ràng. Ba vai trò mặc định; mọi thao tác ghi tên người thực hiện."
+        },
+        "process": {
+          "title": "P — Quy trình",
+          "question": "Hồ sơ đang ở bước nào, ai duyệt tiếp?",
+          "answer": "Quy trình 1–2 cấp; nhắc hạn 24 giờ, chuyển cấp sau 48 giờ (cấu hình được). Trạng thái đọc từ workflow engine, không phải bảng tự chế."
+        },
+        "data": {
+          "title": "D — Dữ liệu",
+          "question": "Bằng chứng đến từ đâu, có đáng tin không?",
+          "answer": "Bản gốc lưu nguyên; dữ liệu giao dịch tách khỏi dữ liệu phân tích; mã băm, lineage và audit log bất biến giúp truy vết mọi thay đổi."
+        },
+        "intelligence": {
+          "title": "I — Trí tuệ",
+          "question": "AI được phép trả lời gì, dựa trên nguồn nào?",
+          "answer": "Trợ lý chỉ đọc trong phạm vi quyền của người hỏi, trả lời kèm trích dẫn, và không tự cài ứng dụng hay tự quyết định thay người."
+        }
+      }
+    },
+    "bottomCta": {
+      "eyebrow": "Bắt đầu ngay",
+      "title": "Tự triển khai OpenVie cho doanh nghiệp của bạn.",
+      "description": "Tự triển khai từ mã nguồn, hoặc dùng bản demo OLP 2026 để xem nhanh. Mã nguồn, giấy phép Apache-2.0 và hướng dẫn cài đặt nằm trong repo.",
+      "note": "Đội thi CMC · OLP Phần mềm nguồn mở 2026 · Mã nguồn mở theo giấy phép Apache-2.0."
+    }
   },
   "ChangePassword": {
     "title": "Đổi mật khẩu",
@@ -1625,7 +1911,7 @@
   },
   "Workspaces": {
     "title": "Không gian làm việc",
-    "description": "Tạo, đổi tên, lưu trữ và khôi phục các không gian làm việc của tổ chức.",
+    "description": "Tạo, đổi tên, lưu trữ và khôi phục các không gian làm việc của organization.",
     "general": "Chung",
     "create": "Không gian mới",
     "createTitle": "Tạo không gian làm việc",
@@ -1685,9 +1971,9 @@
     }
   },
   "Settings": {
-    "title": "Cài đặt tổ chức",
-    "description": "Đăng ký và kênh thông báo của tổ chức này.",
-    "ownerOnly": "Chỉ chủ sở hữu tổ chức mới mở được cài đặt.",
+    "title": "Cài đặt organization",
+    "description": "Đăng ký và kênh thông báo của organization này.",
+    "ownerOnly": "Chỉ chủ sở hữu organization mới mở được cài đặt.",
     "save": "Lưu",
     "saved": "Đã lưu",
     "retry": "Thử lại",
@@ -1697,10 +1983,10 @@
     },
     "organization": {
       "title": "Đăng ký",
-      "description": "Tổ chức {name}. Kiểm soát ai được tạo tài khoản mà không cần lời mời.",
+      "description": "Organization {name}. Kiểm soát ai được tạo tài khoản mà không cần lời mời.",
       "selfRegistration": "Cho phép tự đăng ký",
       "selfRegistrationHint": "Khi bật, bất kỳ ai truy cập được bản cài đặt đều có thể tạo tài khoản THÀNH VIÊN và tham gia các không gian công khai.",
-      "current": "Tổ chức {name}. Kiểm soát ai được tạo tài khoản mà không cần lời mời."
+      "current": "Organization {name}. Kiểm soát ai được tạo tài khoản mà không cần lời mời."
     },
     "channels": {
       "title": "Kênh email",
@@ -1754,6 +2040,114 @@
     "evidenceTimestamp": "Dẫn chứng tại mốc: {time}",
     "seekToEvidence": "Tua đến dẫn chứng",
     "sheetAria": "Chọn sheet"
+  },
+  "DocumentationApi": {
+    "downloadSpec": "Tải OpenAPI",
+    "overview": {
+      "paths": "{count} đường dẫn",
+      "operations": "{count} API operation",
+      "schemas": "{count} schema",
+      "baseUrlText": "Dùng origin này để gọi API. Các đường dẫn trong OpenAPI đã bao gồm /api/v1.",
+      "authText": "Các operation được bảo vệ dùng bearerAuth. Gửi JWT người dùng hoặc API key organization trong header Authorization.",
+      "authCallout": "Secret API key chỉ hiển thị một lần. Lưu ở phía máy chủ, không nhúng vào mã trình duyệt.",
+      "loginTitle": "Đăng nhập",
+      "loginText": "Dùng luồng đăng nhập hoặc SSO của ứng dụng để nhận session token.",
+      "callTitle": "Gọi một operation",
+      "callText": "Gửi token dưới dạng Bearer credential đến operation trong tài liệu tham chiếu.",
+      "referenceTitle": "Tra cứu tham chiếu",
+      "referenceText": "Kiểm tra tham số bắt buộc, schema request/response và ví dụ được tạo.",
+      "errorsText": "Phản hồi sử dụng mã HTTP và thông tin lỗi có cấu trúc.",
+      "errorsLink": "Xem hướng dẫn xử lý lỗi",
+      "authLink": "Xác thực",
+      "authLinkText": "Bearer token, API key, làm mới phiên và CSRF.",
+      "referenceLink": "Tham chiếu API",
+      "referenceLinkText": "Tìm operation theo tag, method hoặc path.",
+      "errorsLinkText": "Cấu trúc lỗi và mã trạng thái được API khai báo.",
+      "sessionGuide": "Hướng dẫn đăng nhập",
+      "sessionGuideText": "Đăng nhập bằng mật khẩu hoặc nhà cung cấp SSO.",
+      "keyGuide": "Hướng dẫn API key",
+      "keyGuideText": "Tạo và quản lý API key organization."
+    },
+    "auth": {
+      "bearerText": "Security scheme trong OpenAPI sử dụng HTTP bearer authentication.",
+      "tenantText": "Tenant và workspace được xác định từ token đã xác thực. Không gửi tenant header.",
+      "loginText": "Ứng dụng tương tác dùng luồng đăng nhập hoặc SSO đã cấu hình, sau đó sử dụng bearer token. Không gửi thông tin đăng nhập qua trang tham chiếu API.",
+      "refreshText": "Dùng luồng làm mới phiên khi token hết hạn. Chuyển workspace cập nhật ngữ cảnh phiên; các lệnh API tiếp theo dùng token mới.",
+      "apiKeyText": "Với tích hợp máy-với-máy, tạo API key organization chỉ có quyền cần thiết. Key có tiền tố ovk_ và được gửi dưới dạng Bearer credential.",
+      "apiKeyGuide": "Đọc hướng dẫn API key",
+      "apiKeyGuideText": "Tạo, lưu, giới hạn quyền và thu hồi thông tin xác thực máy.",
+      "csrfText": "Request thay đổi trạng thái xác thực bằng cookie phải gửi CSRF token trong header X-XSRF-TOKEN. Cookie trình duyệt tên XSRF-TOKEN.",
+      "sessionGuide": "Hướng dẫn đăng nhập",
+      "sessionGuideText": "Hướng dẫn đăng nhập bằng mật khẩu và SSO."
+    },
+    "errors": {
+      "shapeText": "Hầu hết lỗi API có object error gồm mã ổn định, thông báo dễ hiểu và mã định danh request.",
+      "chatShapeText": "Lỗi chat dùng cấu trúc:",
+      "statusText": "Các mã dưới đây được khai báo trong một hoặc nhiều operation của OpenAPI snapshot.",
+      "authText": "401 nghĩa là bearer credential thiếu, không hợp lệ hoặc hết hạn. 403 nghĩa là người dùng đã xác thực nhưng thiếu quyền.",
+      "tenantText": "Tenant lấy từ token đã xác thực. Không thêm tenant header để né lỗi phân quyền."
+    },
+    "reference": "Tham chiếu API",
+    "endpoints": "Endpoints",
+    "browseEndpoints": "Duyệt endpoint",
+    "searchPlaceholder": "Tìm path, summary hoặc mô tả…",
+    "method": "Method",
+    "tag": "Tag",
+    "allMethods": "Tất cả method",
+    "allTags": "Tất cả tag",
+    "clearFilters": "Xóa bộ lọc",
+    "resultCount": "{count} API operation",
+    "noResults": "Không có operation phù hợp với bộ lọc.",
+    "public": "Công khai",
+    "requiresAuth": "Yêu cầu xác thực",
+    "bearerBadge": "Bearer JWT / API key",
+    "authentication": "Xác thực",
+    "parameters": "Tham số",
+    "requestBody": "Request body",
+    "responses": "Phản hồi",
+    "codeExamples": "Ví dụ mã",
+    "tryIt": "Thử API",
+    "schemas": "Schema",
+    "previousEndpoint": "Endpoint trước",
+    "nextEndpoint": "Endpoint tiếp theo",
+    "curl": "cURL",
+    "javascript": "JavaScript",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "sendMock": "Gửi request mô phỏng",
+    "mockNotice": "Playground trả về dữ liệu mô phỏng cục bộ, không gọi API.",
+    "response": "Phản hồi",
+    "request": "Request",
+    "required": "Bắt buộc",
+    "optional": "Tùy chọn",
+    "path": "Path",
+    "query": "Query",
+    "header": "Header",
+    "cookie": "Cookie",
+    "emptyRequest": "Operation này không có request body.",
+    "emptyParameters": "Operation này không có tham số.",
+    "sectionOverview": "Tổng quan",
+    "breadcrumbs": "Điều hướng phân cấp",
+    "endpointSections": "Các phần của endpoint",
+    "authenticationGuide": "Hướng dẫn xác thực API",
+    "endpointNavigation": "Điều hướng endpoint",
+    "example": "Ví dụ",
+    "referenceLabel": "Tham chiếu",
+    "localMockEyebrow": "Thử API · mô phỏng cục bộ",
+    "mockPlayground": "Playground mô phỏng",
+    "targetMockOnly": "Đích · chỉ mô phỏng",
+    "responseCode": "Mã phản hồi",
+    "generatingMock": "Đang tạo dữ liệu mô phỏng…",
+    "errorPathRequired": "Nhập tham số path “{name}” để tạo phản hồi mô phỏng.",
+    "errorInvalidJson": "Request body phải là JSON hợp lệ hoặc để trống.",
+    "errorNoResponse": "Không có phản hồi được khai báo cho mã này.",
+    "errorCouldNotMock": "Không thể tạo phản hồi mô phỏng.",
+    "responseHeaders": "Header phản hồi",
+    "defaultSuccess": "mặc định thành công",
+    "noRequestContent": "Không có nội dung request body.",
+    "openApiExample": "Ví dụ OpenAPI",
+    "copyBody": "Sao chép nội dung",
+    "noResponseContent": "Không có nội dung"
   },
   "Notifications": {
     "title": "Thông báo",

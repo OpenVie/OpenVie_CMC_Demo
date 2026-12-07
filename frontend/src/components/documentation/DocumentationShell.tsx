@@ -24,8 +24,8 @@ import { useAuthStore } from "@/components/providers/StoreProvider"
 import { useTokenRehydration } from "@/hooks/useTokenRehydration"
 import { Link, usePathname, useRouter } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
+import { DocumentationNav } from "@/components/documentation/DocumentationNav"
 import {
-  getDocumentationGroups,
   getDocumentationPages,
   normalizeDocumentationSearch,
   type DocumentationPage,
@@ -153,32 +153,6 @@ function SearchDialog({ open, onClose, pages }: { open: boolean; onClose: () => 
   )
 }
 
-function DocsNavigation({ pages, pathname, onNavigate }: { pages: DocumentationPage[]; pathname: string; onNavigate?: () => void }) {
-  const locale = useLocale() as AppLocale
-  const t = useTranslations("DocumentationShell")
-  return (
-    <nav aria-label={t("navigation")} className="space-y-6">
-      {getDocumentationGroups(locale).map((group) => (
-        <div key={group.id}>
-          <p className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-[var(--ov-docs-muted)]">{group.title}</p>
-          <div className="space-y-1">
-            {pages.filter((page) => page.group === group.id).map((page) => (
-              <Link
-                key={page.href}
-                href={page.href}
-                onClick={onNavigate}
-                aria-current={pathname === page.href ? "page" : undefined}
-                className={cn("block rounded-md px-3 py-2 text-sm transition-colors", pathname === page.href ? "bg-primary/10 font-semibold text-primary" : "text-[var(--ov-docs-muted)] hover:bg-[var(--ov-docs-surface)] hover:text-[var(--ov-docs-text)]")}
-              >
-                {page.title}
-              </Link>
-            ))}
-          </div>
-        </div>
-      ))}
-    </nav>
-  )
-}
 
 export function DocumentationShell({ children }: { children: ReactNode }) {
   const locale = useLocale() as AppLocale
@@ -187,10 +161,11 @@ export function DocumentationShell({ children }: { children: ReactNode }) {
   const authStatus = useTokenRehydration()
   const user = useAuthStore((state) => state.user)
   const pages = useMemo(() => getDocumentationPages(locale), [locale])
+  const isApiReference = pathname.startsWith("/documentation/api/reference")
   const currentIndex = Math.max(0, pages.findIndex((page) => page.href === pathname))
-  const current = pages[currentIndex]
-  const previous = currentIndex > 0 ? pages[currentIndex - 1] : null
-  const next = currentIndex < pages.length - 1 ? pages[currentIndex + 1] : null
+  const current = isApiReference ? pages.find((page) => page.href === "/documentation/api/reference")! : pages[currentIndex]
+  const previous = !isApiReference && currentIndex > 0 ? pages[currentIndex - 1] : null
+  const next = !isApiReference && currentIndex < pages.length - 1 ? pages[currentIndex + 1] : null
   const [searchOpen, setSearchOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const theme = useSyncExternalStore(subscribeToThemeChange, readStoredTheme, (): Theme => "dark")
@@ -251,21 +226,21 @@ export function DocumentationShell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-[1500px] grid-cols-1 lg:grid-cols-[250px_minmax(0,760px)] lg:gap-10 lg:px-6 xl:grid-cols-[250px_minmax(0,760px)_220px]">
-        <aside className="ov-docs-sidebar sticky top-16 hidden h-[calc(100dvh-4rem)] overflow-y-auto border-r border-[var(--ov-docs-border)] py-8 pr-6 lg:block"><DocsNavigation pages={pages} pathname={pathname} /></aside>
+      <div className={cn("mx-auto grid max-w-[1500px] grid-cols-1 lg:gap-10 lg:px-6", isApiReference ? "lg:grid-cols-[250px_minmax(0,1fr)]" : "lg:grid-cols-[250px_minmax(0,760px)] xl:grid-cols-[250px_minmax(0,760px)_220px]")}>
+        <aside className="ov-docs-sidebar sticky top-16 hidden h-[calc(100dvh-4rem)] overflow-y-auto border-r border-[var(--ov-docs-border)] py-8 pr-6 lg:block"><DocumentationNav pages={pages} pathname={pathname} /></aside>
         <main className="min-w-0 px-5 py-10 sm:px-8 lg:px-0 lg:py-12">
           {children}
-          <nav className="mt-12 grid gap-3 border-t border-[var(--ov-docs-border)] pt-8 sm:grid-cols-2" aria-label={t("previousNextNavigation")}>
+          {!isApiReference && <nav className="mt-12 grid gap-3 border-t border-[var(--ov-docs-border)] pt-8 sm:grid-cols-2" aria-label={t("previousNextNavigation")}>
             {previous ? <Link href={previous.href} className="ov-docs-action rounded-lg border border-[var(--ov-docs-border)] p-4 hover:border-primary/30"><span className="flex items-center gap-2 text-xs text-[var(--ov-docs-muted)]"><ArrowLeft className="size-3.5" />{t("previous")}</span><span className="mt-1 block font-semibold text-[var(--ov-docs-text)]">{previous.title}</span></Link> : <span />}
             {next && <Link href={next.href} className="ov-docs-action rounded-lg border border-[var(--ov-docs-border)] p-4 text-right hover:border-primary/30"><span className="flex items-center justify-end gap-2 text-xs text-[var(--ov-docs-muted)]">{t("next")}<ArrowRight className="size-3.5" /></span><span className="mt-1 block font-semibold text-[var(--ov-docs-text)]">{next.title}</span></Link>}
-          </nav>
+          </nav>}
         </main>
-        <aside className="ov-docs-toc sticky top-16 hidden h-[calc(100dvh-4rem)] py-12 xl:block">
+        {!isApiReference && <aside className="ov-docs-toc sticky top-16 hidden h-[calc(100dvh-4rem)] py-12 xl:block">
           <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--ov-docs-muted)]">{t("onThisPage")}</p>
           <nav className="border-l border-[var(--ov-docs-border)]" aria-label={t("onThisPage")}>
             {current.sections.map((section) => <Link key={section.id} href={`#${section.id}`} className="block border-l border-transparent px-4 py-1.5 text-sm leading-5 text-[var(--ov-docs-muted)] hover:border-primary hover:text-primary">{section.title}</Link>)}
           </nav>
-        </aside>
+        </aside>}
       </div>
 
       {mobileOpen && (
@@ -279,7 +254,7 @@ export function DocumentationShell({ children }: { children: ReactNode }) {
               menuStyle={liquidGlassMenuStyle("light")}
               showName
             />
-            <DocsNavigation pages={pages} pathname={pathname} onNavigate={() => setMobileOpen(false)} />
+            <DocumentationNav pages={pages} pathname={pathname} onNavigate={() => setMobileOpen(false)} />
             <div className="mt-8 grid gap-2 border-t border-[var(--ov-docs-border)] pt-5 text-sm">{authStatus === "unauthenticated" && <Link href="/login">{t("login")}</Link>}{authStatus === "authenticated" && user && <p className="truncate text-[var(--ov-docs-muted)]">{t("signedInAs", { name: user.fullName })}</p>}<Link href="/" className="font-medium text-primary">{t("chat")}</Link></div>
           </aside>
         </div>

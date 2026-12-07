@@ -381,7 +381,8 @@ class TenantUserManagementServiceTest {
 
     @Test
     void selfRegistrationIsRefusedWhenTheToggleIsOff() {
-        when(users.count()).thenReturn(1L);
+        when(organizations.count()).thenReturn(1L);
+        when(organizations.findFirstByOrderByCreatedAtAsc()).thenReturn(Optional.of(organization));
 
         assertThrows(ConflictException.class,
                 () -> service.register("new@example.com", "New Person", "encoded"));
@@ -389,11 +390,13 @@ class TenantUserManagementServiceTest {
 
     @Test
     void selfRegistrationJoinsTheDefaultAndEveryPublicWorkspace() {
-        when(users.count()).thenReturn(1L);
         Tenant finance = workspace("Finance", "finance", WorkspaceVisibility.PUBLIC, false);
         Tenant privateOne = workspace("Executives", "executives", WorkspaceVisibility.PRIVATE, false);
         organization.setAllowSelfRegistration(true);
-        when(workspaces.findAll()).thenReturn(List.of(workspace, finance, privateOne));
+        when(organizations.count()).thenReturn(1L);
+        when(organizations.findFirstByOrderByCreatedAtAsc()).thenReturn(Optional.of(organization));
+        when(workspaces.findByOrganization_IdOrderByCreatedAtAsc(organization.getId()))
+                .thenReturn(List.of(workspace, finance, privateOne));
         when(users.existsByEmailIgnoreCase("new@example.com")).thenReturn(false);
 
         var accepted = service.register("new@example.com", "New Person", "encoded");
@@ -403,17 +406,62 @@ class TenantUserManagementServiceTest {
         assertEquals(OrgRole.MEMBER, accepted.orgRole());
         // Two memberships saved: default + public Finance; the private one is skipped.
         verify(members, org.mockito.Mockito.times(2)).save(any(WorkspaceMember.class));
+        verify(workspaces, never()).findAll();
     }
 
     @Test
     void selfRegistrationCannotTakeAnExistingEmail() {
-        when(users.count()).thenReturn(1L);
         organization.setAllowSelfRegistration(true);
-        when(workspaces.findAll()).thenReturn(List.of(workspace));
+        when(organizations.count()).thenReturn(1L);
+        when(organizations.findFirstByOrderByCreatedAtAsc()).thenReturn(Optional.of(organization));
+        when(workspaces.findByOrganization_IdOrderByCreatedAtAsc(organization.getId()))
+                .thenReturn(List.of(workspace));
         when(users.existsByEmailIgnoreCase("taken@example.com")).thenReturn(true);
 
         assertThrows(ConflictException.class,
                 () -> service.register("Taken@Example.com", "Someone", "encoded"));
+    }
+
+    @Test
+    void selfRegistrationInMultiOrgModeRequiresOrgSlug() {
+        service.setMultiOrgEnabled(true);
+        organization.setAllowSelfRegistration(true);
+        when(users.existsByEmailIgnoreCase("new@example.com")).thenReturn(false);
+
+        assertThrows(BadRequestException.class,
+                () -> service.register("new@example.com", "New Person", "encoded", null));
+        assertThrows(BadRequestException.class,
+                () -> service.register("new@example.com", "New Person", "encoded", "   "));
+        verify(workspaces, never()).findAll();
+    }
+
+    @Test
+    void selfRegistrationWithOrgSlugJoinsOnlyTargetOrganizationWorkspaces() {
+        service.setMultiOrgEnabled(true);
+        organization.setAllowSelfRegistration(true);
+        Tenant finance = workspace("Finance", "finance", WorkspaceVisibility.PUBLIC, false);
+        when(organizations.findBySlugIgnoreCase("acme-corp")).thenReturn(Optional.of(organization));
+        when(workspaces.findByOrganization_IdOrderByCreatedAtAsc(organization.getId()))
+                .thenReturn(List.of(workspace, finance));
+        when(users.existsByEmailIgnoreCase("joiner@example.com")).thenReturn(false);
+
+        var accepted = service.register("joiner@example.com", "Joiner", "encoded", "acme-corp");
+
+        assertEquals(organization.getId(), accepted.orgId());
+        assertEquals(workspaceId, accepted.workspaceId());
+        verify(members, org.mockito.Mockito.times(2)).save(any(WorkspaceMember.class));
+        verify(workspaces, never()).findAll();
+    }
+
+    @Test
+    void selfRegistrationWithOrgSlugRefusesWhenTargetOrgDisabledIt() {
+        service.setMultiOrgEnabled(true);
+        organization.setAllowSelfRegistration(false);
+        when(organizations.findBySlugIgnoreCase("acme-corp")).thenReturn(Optional.of(organization));
+        when(users.existsByEmailIgnoreCase("joiner@example.com")).thenReturn(false);
+
+        assertThrows(ConflictException.class,
+                () -> service.register("joiner@example.com", "Joiner", "encoded", "acme-corp"));
     }
 
     private void givenMembership(User user, WorkspaceRole role) {

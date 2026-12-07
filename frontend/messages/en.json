@@ -1,8 +1,8 @@
 {
   "Metadata": {
-    "title": "OpenVie — Document-grounded AI for internal teams",
+    "title": "OpenVie — Open-source Digital Enterprise OS",
     "productName": "OpenVie",
-    "description": "Use tenant-scoped knowledge to answer internal questions with source citations."
+    "description": "A three-tier DX-OS: shared service core, H-P-D-I workspace and declarative apps. Apache-2.0, self-hosted or multi-organization demo."
   },
   "Common": {
     "english": "English",
@@ -47,7 +47,8 @@
     "apps": "Apps",
     "marketplace": "App Marketplace",
     "changePassword": "Change Password",
-    "register": "Create Account"
+    "register": "Create Account",
+    "registerOrg": "Create Organization"
   },
   "BizApps": {
     "title": "Apps",
@@ -726,7 +727,9 @@
         "bizappsTitle": "BizApps platform",
         "bizappsText": "Install business apps and browse their record stores.",
         "composerTitle": "Visual composer",
-        "composerText": "Design app manifests or draft one from a prompt."
+        "composerText": "Design app manifests or draft one from a prompt.",
+        "apiTitle": "API reference",
+        "apiText": "Explore documented operations, authentication, and response schemas."
       },
       "employeeBadge": "Employee assistant",
       "employeePath": "Works inside the workspaces they belong to; app tabs and actions follow their capabilities.",
@@ -748,6 +751,23 @@
       "citationsText": "Document-grounded answers link back to the indexed source they used, so reviewers can open it with <code>one click</code>.",
       "coreFlowAlt": "OpenVie knowledge lifecycle: upload documents, index asynchronously, and receive cited answers.",
       "coreFlowCaption": "Document lifecycle: ingest source files (PDF, DOCX, XLSX, CSV), vectorize into the workspace knowledge base, and generate citations for grounded answers."
+    },
+    "apiOverview": {
+      "baseUrl": "Requests use the configured API origin and the versioned /api/v1 paths in the specification.",
+      "authentication": "Protected calls accept the documented bearer token or organization API key.",
+      "quickstart": "Start with a valid session or machine key, then call an operation from the reference.",
+      "errors": "Inspect both the HTTP status and structured error response."
+    },
+    "apiAuth": {
+      "bearer": "Send credentials in the Authorization header using the Bearer scheme.",
+      "session": "User sessions inherit workspace membership and permissions from the signed-in account.",
+      "machine": "API keys are intended for server-side integrations and can be revoked by an organization owner.",
+      "csrf": "Cookie-based unsafe methods require the XSRF-TOKEN value in the X-XSRF-TOKEN request header."
+    },
+    "apiErrors": {
+      "envelope": "Error responses carry a machine-readable code, a human-readable message, and a request identifier.",
+      "authorization": "A tenant header is not required; authorization context is derived from the bearer token.",
+      "status": "Use the operation's declared response codes and schemas as the contract."
     },
     "gettingStarted": {
       "signInTitle": "Sign in with your company email",
@@ -1094,6 +1114,8 @@
       "redirectingToSso": "Redirecting to SSO…",
       "noAccount": "Don't have an account?",
       "createAccount": "Create account",
+      "noOrganization": "New to OpenVie?",
+      "createOrganization": "Create a trial organization",
       "provisioned": "Accounts are provisioned by your workspace administrator."
     },
     "invitation": {
@@ -1599,6 +1621,270 @@
     "haveAccount": "Already have an account?",
     "fallback": "Registration failed. Please try again."
   },
+  "RegisterOrg": {
+    "tagline": "Launch an isolated OpenVie DX-OS organization in seconds",
+    "badge": "Hosted Multi-Org · 1 Email = 1 Organization",
+    "title": "Create your organization",
+    "description": "Provisions a dedicated organization, default General workspace, knowledge base, AI assistant, and ORG_OWNER access.",
+    "organizationName": "Organization / enterprise name",
+    "organizationPlaceholder": "e.g. Acme Digital Corp",
+    "fullNamePlaceholder": "Your full name",
+    "passwordHint": "12–128 characters. Default development passwords are not allowed.",
+    "submit": "Create trial organization",
+    "submitting": "Provisioning organization…",
+    "haveAccount": "Already have an account?",
+    "backHome": "Back to overview",
+    "fallback": "Could not create organization. Please try again.",
+    "validation": {
+      "orgRequired": "Organization name is required",
+      "passwordMaxLength": "Password must be at most 128 characters",
+      "devPasswordDisallowed": "Default development password is not allowed"
+    }
+  },
+  "Landing": {
+    "nav": {
+      "badge": "OLP 2026 · DX-OS",
+      "architecture": "How it works",
+      "capabilities": "Capabilities",
+      "hpdi": "H-P-D-I model",
+      "docs": "Documentation",
+      "selfHost": "Self-host",
+      "why": "Why OpenVie",
+      "process": "Process",
+      "roles": "Roles",
+      "openSource": "Open source",
+      "faq": "FAQ",
+      "dark": "Dark",
+      "light": "Light",
+      "switchDark": "Switch to dark mode",
+      "switchLight": "Switch to light mode"
+    },
+    "cta": {
+      "createOrg": "Create organization",
+      "createOrgShort": "Try it",
+      "signIn": "Sign in",
+      "viewSource": "View source"
+    },
+    "hero": {
+      "eyebrow": "Open source · DX-OS · OLP 2026",
+      "titleStart": "Enterprise app framework.",
+      "titleHighlight": "Accelerating digital transformation.",
+      "description": "Digital transformation usually gives businesses two choices: buy many disconnected apps, or buy one monolithic suite. Either way leads to fragmented data or dependence on a single vendor. OpenVie takes a third path: one shared open core, three clear tiers. Each business assembles and builds its own apps while keeping full control of its data.",
+      "scrollCue": "See the 9 apps",
+      "trust": {
+        "apache": "Apache-2.0 open source",
+        "isolated": "Data isolated per workspace",
+        "instant": "Self-host or use the demo"
+      }
+    },
+    "bizapps": {
+      "eyebrow": "App library",
+      "title": "Nine apps, ready to install.",
+      "description": "CRM, booking, leave, expenses, purchasing, assets, vendors, service desk and signatures. Install and use — no code required.",
+      "custom": "Or build your own — for example an IoT app that ingests MQTT.",
+      "scroll": "Scroll to see the example",
+      "composer": {
+        "eyebrow": "Composer",
+        "title": "An IoT app that monitors server-room temperature — no separate backend.",
+        "description": "Ingest MQTT data from server-room sensors, store it in entities and build reports — all inside OpenVie's headless core.",
+        "cta": "Open composer",
+        "copy": "Copy manifest",
+        "copied": "Copied",
+        "note": "Manifest valid · Install and use."
+      }
+    },
+    "why": {
+      "eyebrow": "Why OpenVie?",
+      "title": "One core.",
+      "description": "Three tiers: a shared service core, the H-P-D-I space and declarative apps. The stable part sits below; the changing part sits above. Adding a new business process is just adding one configuration file.",
+      "items": {
+        "core": {
+          "title": "Build once, run many business use cases",
+          "description": "Sign-in, permissions, API, data, workflow and audit logs live in one place. New apps reuse the core instead of building a separate backend."
+        },
+        "responsibility": {
+          "title": "A process with clear ownership",
+          "description": "One- or two-level approvals, reminders and escalation; every step records who acted. Submitters cannot approve their own requests."
+        },
+        "ai": {
+          "title": "AI answers with sources, within permissions",
+          "description": "The assistant answers with citations and only reads documents the asker may access; it never approves or installs an app."
+        },
+        "lockIn": {
+          "title": "No vendor lock-in",
+          "description": "Apache-2.0 source, self-hosted on your own infrastructure; no dependence on any vendor."
+        }
+      }
+    },
+    "process": {
+      "eyebrow": "Process",
+      "title": "From intake to decision, in one flow.",
+      "description": "Four steps run through H-P-D-I: people work in their workspace, processes are standardized, data is easy to trace, and AI only answers when it has sources.",
+      "items": {
+        "start": {
+          "title": "Set up",
+          "description": "Self-host or use the demo. The self-hosted build runs one organization by default; you then create the organization and its users."
+        },
+        "declare": {
+          "title": "Declare an app",
+          "description": "Pick a template or write a manifest for forms, registries, reports and approval. Install it and it runs; no separate backend."
+        },
+        "approve": {
+          "title": "Approve",
+          "description": "Send a record or document into a one- or two-level flow; reviewers get tasks by role; overdue items are reminded and escalated."
+        },
+        "ask": {
+          "title": "Ask and verify",
+          "description": "Ask the knowledge base or app data; answers carry citations and stay within the asker's permissions."
+        }
+      },
+      "note": "One core: identity, data, workflow and audit."
+    },
+    "roles": {
+      "eyebrow": "Roles",
+      "title": "Clear permissions.",
+      "description": "Permissions are checked on every request, on the server. Who did what, and who approved it, is written to the audit log.",
+      "items": {
+        "owner": {
+          "title": "Organization owner",
+          "description": "Administers the organization, installs apps, configures workflows and manages members and API keys.",
+          "point1": "Installs a BizApp from the template catalog or a manifest.",
+          "point2": "Acts as the final approval level when a process requires the organization owner."
+        },
+        "admin": {
+          "title": "Workspace admin",
+          "description": "Manages workspace members and the knowledge base; approves ordinary documents.",
+          "point1": "Approves non-sensitive documents.",
+          "point2": "Tracks tasks and reports in the workspace."
+        },
+        "member": {
+          "title": "Member",
+          "description": "Works in assigned spaces: creates records, submits approvals, asks the knowledge base.",
+          "point1": "Creates and updates records in apps.",
+          "point2": "Submits approval requests and follows their status."
+        }
+      },
+      "aiNote": "AI is not a role: the assistant reads only within the asker's permissions, answers with sources, and never approves or installs an app."
+    },
+    "openSource": {
+      "eyebrow": "Open source",
+      "title": "Architecture and our open-source commitment.",
+      "description": "Three tiers, an Apache 2.0 license and one operating standard. The source is in the public repository.",
+      "architecture": {
+        "title": "A clear three-tier architecture",
+        "tier3": "Tier 3 · Declarative apps",
+        "tier2": "Tier 2 · H-P-D-I space",
+        "tier1": "Tier 1 · Service core & infrastructure",
+        "note": "Self-host with Docker Compose; runs one organization by default."
+      },
+      "license": {
+        "title": "Open-source license",
+        "mark": "Apache 2.0",
+        "description": "Use, modify, self-host or offer a service; keep the NOTICE and attribution required by the license."
+      },
+      "standards": {
+        "title": "Enterprise operating standard",
+        "description": "Single sign-on, three roles, immutable audit and one- or two-level approvals."
+      },
+      "cta": "View on GitHub",
+      "note": "The OLP 2026 entry adds multi-organization mode: one email, one organization. The self-hosted build runs one organization by default."
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Frequently asked questions.",
+      "description": "What people usually ask before self-hosting or trying the demo.",
+      "items": {
+        "one": {
+          "question": "What is OpenVie?",
+          "answer": "An open-source framework for building and running internal business apps on one shared core: sign-in, API, data, workflow and documents."
+        },
+        "two": {
+          "question": "Can I self-host it?",
+          "answer": "Yes. The repository includes Docker Compose, Makefile and setup guides; the self-hosted build runs one organization by default."
+        },
+        "four": {
+          "question": "Does AI approve or install apps on its own?",
+          "answer": "No. AI only drafts manifests or answers within permissions, with citations. The decision stays with the user."
+        },
+        "five": {
+          "question": "Is my data locked in?",
+          "answer": "No. You run the infrastructure; data stays in your PostgreSQL and SeaweedFS; the source is Apache-2.0."
+        },
+        "six": {
+          "question": "How do I contribute?",
+          "answer": "Open an issue or pull request on GitHub; read CONTRIBUTING and OPEN_SOURCE before changing API contracts or data isolation between organizations."
+        }
+      }
+    },
+    "capabilities": {
+      "eyebrow": "Already running",
+      "title": "Four things you can check right now.",
+      "description": "This is not a mockup. Each flow below runs end-to-end in the current release: create an organization, install an app, send a record for approval, ask a document and get an answer with citations.",
+      "items": {
+        "bizapps": {
+          "badge": "9 ready-made templates",
+          "title": "Assemble an app in minutes",
+          "description": "Start from a template such as leave request, purchasing or CRM; change fields, approvers and reports; install it and use it. No backend code, no migrations.",
+          "point1": "Nine templates: CRM, booking, leave, expenses, purchasing, assets, vendors, helpdesk and signature requests.",
+          "point2": "Design on a canvas or edit the manifest. AI drafts; a person with permission decides to install."
+        },
+        "workflow": {
+          "badge": "1–2 approval levels",
+          "title": "Approvals with deadlines and a trail",
+          "description": "Send a document or record into an approval flow; reviewers get tasks by role; overdue items are reminded and escalated. Every step is recorded.",
+          "point1": "Submitters cannot approve their own document. The only exception is the organization owner, and it is written to the audit log.",
+          "point2": "The final decision is written back to the record with the approver and timestamp."
+        },
+        "rag": {
+          "badge": "Answers with sources",
+          "title": "Ask your documents, get cited answers",
+          "description": "Upload PDF, DOCX, spreadsheets, Markdown or HTML into a workspace knowledge base. Answers come with citations; document permissions are checked before retrieval.",
+          "point1": "Dense, keyword and graph retrieval with optional reranking. OCR is available for scanned files.",
+          "point2": "The assistant can also answer over app records when knowledge projection is enabled."
+        },
+        "multiOrg": {
+          "badge": "OLP 2026 extension",
+          "title": "The demo",
+          "description": "A competition extension: each email provisions its own organization with a workspace, knowledge base and assistant. The self-hosted open-source build runs one organization by default.",
+          "point1": "Each email gets its own organization, a General workspace, a knowledge base and an assistant; it cannot see another organization's data.",
+          "point2": "Three roles: organization owner, workspace admin, member. Permissions are re-checked on every request."
+        }
+      }
+    },
+    "hpdi": {
+      "eyebrow": "The maturity path",
+      "title": "H-P-D-I: from manual work to sourced decisions.",
+      "description": "H-P-D-I is a four-step maturity path: people work in a digital environment, processes are standardized, data becomes good enough to decide on, and only then does AI participate. OpenVie keeps that order — no jumping to AI while processes and data are still fuzzy.",
+      "items": {
+        "human": {
+          "title": "H — Human",
+          "question": "Who is working, and what is waiting for them?",
+          "answer": "Each person gets a workspace, a task inbox and clear permissions. Three default roles; every action records who did it."
+        },
+        "process": {
+          "title": "P — Process",
+          "question": "Which step is this record in, and who approves next?",
+          "answer": "One- or two-level approvals; 24-hour reminders and escalation after 48 hours (configurable). State is read from the workflow engine, not a home-grown table."
+        },
+        "data": {
+          "title": "D — Data",
+          "question": "Where does the evidence come from, and is it trustworthy?",
+          "answer": "Original files are kept intact; transactional data stays separate from analytics; hashes, lineage and an immutable audit log make changes traceable."
+        },
+        "intelligence": {
+          "title": "I — Intelligence",
+          "question": "What may AI answer, and based on which sources?",
+          "answer": "The assistant reads only within the asker's permissions, answers with citations, and never installs an app or makes a decision on its own."
+        }
+      }
+    },
+    "bottomCta": {
+      "eyebrow": "Get started",
+      "title": "Self-host OpenVie for your business.",
+      "description": "Self-host from source, or use the OLP 2026 demo for a quick look. The source, Apache-2.0 license and setup guide are in the repository.",
+      "note": "CMC team · OLP Open Source Software 2026 · Open source under Apache-2.0."
+    }
+  },
   "ChangePassword": {
     "title": "Change password",
     "description": "Choose a new password for your account.",
@@ -1754,6 +2040,114 @@
     "evidenceTimestamp": "Evidence at timestamp: {time}",
     "seekToEvidence": "Seek to evidence",
     "sheetAria": "Choose sheet"
+  },
+  "DocumentationApi": {
+    "downloadSpec": "Download OpenAPI",
+    "overview": {
+      "paths": "{count} paths",
+      "operations": "{count} operations",
+      "schemas": "{count} schemas",
+      "baseUrlText": "Use this origin for API requests. The OpenAPI paths already include /api/v1.",
+      "authText": "Protected operations use the bearerAuth security scheme. Send a user JWT or an organization API key in the Authorization header.",
+      "authCallout": "The API key secret is shown once. Keep it server-side; never embed it in browser code.",
+      "loginTitle": "Sign in",
+      "loginText": "Use the application login or SSO flow to obtain a session token.",
+      "callTitle": "Call an operation",
+      "callText": "Send the token as a Bearer credential to an operation documented in the reference.",
+      "referenceTitle": "Inspect the reference",
+      "referenceText": "Review required parameters, request and response schemas, and generated examples.",
+      "errorsText": "Responses use HTTP status codes and structured error details.",
+      "errorsLink": "Read error handling",
+      "authLink": "Authentication",
+      "authLinkText": "Bearer tokens, API keys, session refresh, and CSRF.",
+      "referenceLink": "API reference",
+      "referenceLinkText": "Search all operations by tag, method, or path.",
+      "errorsLinkText": "Error envelopes and status codes documented by the API.",
+      "sessionGuide": "Sign-in guide",
+      "sessionGuideText": "Sign in with a password or configured SSO provider.",
+      "keyGuide": "API key guide",
+      "keyGuideText": "Create and manage organization API keys."
+    },
+    "auth": {
+      "bearerText": "The OpenAPI security scheme is HTTP bearer authentication.",
+      "tenantText": "The tenant and workspace context are resolved from the authenticated token. Do not send a tenant header.",
+      "loginText": "Interactive clients should use the normal login or configured SSO flow, then use the resulting bearer token. Do not exchange credentials through API-reference pages.",
+      "refreshText": "Use the session refresh flow when a token expires. Workspace switching updates the session context; subsequent API calls use the refreshed token.",
+      "apiKeyText": "For machine-to-machine access, create an organization API key with only the permissions the integration needs. Keys use the ovk_ prefix and are sent as Bearer credentials.",
+      "apiKeyGuide": "Read the API key guide",
+      "apiKeyGuideText": "Create, store, scope, and revoke machine credentials.",
+      "csrfText": "Cookie-authenticated state-changing requests must include the CSRF token in the X-XSRF-TOKEN header. The browser cookie is named XSRF-TOKEN.",
+      "sessionGuide": "Sign-in guide",
+      "sessionGuideText": "Password and SSO sign-in instructions."
+    },
+    "errors": {
+      "shapeText": "Most API errors use an error object with a stable code, a human-readable message, and a request identifier.",
+      "chatShapeText": "Chat error responses use this envelope:",
+      "statusText": "The status codes below are declared by one or more operations in the captured OpenAPI specification.",
+      "authText": "A 401 response means the bearer credential is missing, invalid, or expired. A 403 response means the authenticated principal lacks permission.",
+      "tenantText": "Tenant identity comes from the authenticated token. Do not add a tenant header to work around an authorization error."
+    },
+    "reference": "API reference",
+    "endpoints": "Endpoints",
+    "browseEndpoints": "Browse endpoints",
+    "searchPlaceholder": "Search path, summary, or description…",
+    "method": "Method",
+    "tag": "Tag",
+    "allMethods": "All methods",
+    "allTags": "All tags",
+    "clearFilters": "Clear filters",
+    "resultCount": "{count} operations",
+    "noResults": "No operations match these filters.",
+    "public": "Public",
+    "requiresAuth": "Authentication required",
+    "bearerBadge": "Bearer JWT / API key",
+    "authentication": "Authentication",
+    "parameters": "Parameters",
+    "requestBody": "Request body",
+    "responses": "Responses",
+    "codeExamples": "Code examples",
+    "tryIt": "Try it",
+    "schemas": "Schemas",
+    "previousEndpoint": "Previous endpoint",
+    "nextEndpoint": "Next endpoint",
+    "curl": "cURL",
+    "javascript": "JavaScript",
+    "copy": "Copy",
+    "copied": "Copied",
+    "sendMock": "Send mock request",
+    "mockNotice": "This playground returns a local mock. It does not call the API.",
+    "response": "Response",
+    "request": "Request",
+    "required": "Required",
+    "optional": "Optional",
+    "path": "Path",
+    "query": "Query",
+    "header": "Header",
+    "cookie": "Cookie",
+    "emptyRequest": "This operation has no request body.",
+    "emptyParameters": "This operation has no parameters.",
+    "sectionOverview": "Overview",
+    "breadcrumbs": "Breadcrumb",
+    "endpointSections": "Endpoint sections",
+    "authenticationGuide": "API authentication guide",
+    "endpointNavigation": "Endpoint navigation",
+    "example": "Example",
+    "referenceLabel": "Reference",
+    "localMockEyebrow": "Try it · local mock",
+    "mockPlayground": "Mock playground",
+    "targetMockOnly": "Target · mock only",
+    "responseCode": "Response code",
+    "generatingMock": "Generating mock…",
+    "errorPathRequired": "Enter path parameter “{name}” to generate the mock response.",
+    "errorInvalidJson": "Request body must be valid JSON, or left empty.",
+    "errorNoResponse": "No response is documented for this status.",
+    "errorCouldNotMock": "Could not generate a mock response.",
+    "responseHeaders": "Response headers",
+    "defaultSuccess": "default success",
+    "noRequestContent": "No request body content.",
+    "openApiExample": "OpenAPI example",
+    "copyBody": "Copy body",
+    "noResponseContent": "No content"
   },
   "Notifications": {
     "title": "Notifications",

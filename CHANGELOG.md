@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — OLP 2026 DX-OS Multi-Organization Demo
+
+> Inherited from upstream OpenVie `v1.2.2` (Copyright 2026 LinkedNodeDigital, Apache-2.0) with the following extensions developed for the OLP Open-Source Software 2026 (DX-OS track) live demo.
+
+### Added
+- **Hosted Multi-Organization self-signup (`POST /api/v1/auth/register-org`)**: allows each unique email to create its own isolated `Organization` (`slug` auto-deduplicated with numeric suffixes, `allowSelfRegistration = false`), default `General` workspace (`slug = "general"`, `PUBLIC`, `isDefault = true`), `ORG_OWNER` + `WORKSPACE_ADMIN` account (`mustChangePassword = false`), and provisioned Knowledge Base + Chatbot, returning HTTP `201` with a full `AuthResponse` (`accessToken` + HttpOnly `refresh_token` cookie). Controlled via `app.multi-org.enabled` (`MULTI_ORG_ENABLED`, default `true`) while keeping `/api/v1/setup` intact for single-org deployments and tests.
+- **Public DX-OS Landing Page (`/`)**: unauthenticated visitors at `/` now see a bilingual (`vi` / `en`) Landing Page introducing OpenVie's three-tier DX-OS architecture, declarative BizApps (`bizapp.v1`), Flowable BPMN 2.0 approvals, workspace-scoped RAG Q&A, and H-P-D-I control space, with direct CTAs to **Create trial organization** (`/register-org`) and **Sign in** (`/login`) plus theme and `LanguageSwitcher` controls. Authenticated users continue to enter the workspace console directly.
+- **Organization signup page (`/register-org`)**: self-service registration form with 12–128 character password validation, localized error messages, direct session sign-in on creation, and bidirectional navigation with `/login`.
+- **Multi-organization isolation integration tests**: PostgreSQL-backed `MultiOrgRegistrationIntegrationTest` verifying two independent organizations registered via `/api/v1/auth/register-org`, distinct `general` workspaces and AI assets, strict cross-organization isolation on workspaces/users/switch requests, and org-scoped self-registration.
+
+### Security
+- **Eliminated cross-organization `tenants.findAll()` scans**: refactored `TenantModuleApiImpl.registrationStatus()` and `TenantUserManagementService.joinableWorkspaces()` so they never scan all rows of `tenants` across organizations. In multi-organization mode, `/api/v1/auth/register` now requires an explicit `orgSlug` and only joins `ACTIVE` default/public workspaces belonging to that organization.
+- **Normalized CSRF exemption path matching**: `SecurityConfig` now falls back to `requestURI` (minus `contextPath`) when `servletPath` is empty, keeping pre-session auth endpoints (`/api/v1/auth/register-org`, `/login`, `/register`, `/setup`) consistently exempt across servlet containers and MockMvc.
+
 ## [v1.2.2] — 2026-12-06
 
 ### Changed

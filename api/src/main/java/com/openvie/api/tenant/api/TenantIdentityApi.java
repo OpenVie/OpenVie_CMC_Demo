@@ -61,6 +61,14 @@ public interface TenantIdentityApi {
     RegistrationStatus registrationStatus();
 
     /**
+     * Registration status scoped to a specific organization slug when
+     * multi-organization mode is enabled.
+     */
+    default RegistrationStatus registrationStatus(String orgSlug) {
+        return registrationStatus();
+    }
+
+    /**
      * The caller's effective authority inside one workspace.
      *
      * @throws com.openvie.api.common.exception.custom.UnauthorizedException
@@ -80,6 +88,23 @@ public interface TenantIdentityApi {
      *             when self-registration is disabled or the email is taken
      */
     AcceptedAccount register(String email, String fullName, String passwordHash);
+
+    /**
+     * Organization-scoped self-registration. In multi-organization mode,
+     * {@code orgSlug} is required so a self-registering user never joins
+     * another organization's workspaces.
+     */
+    default AcceptedAccount register(String email, String fullName, String passwordHash, String orgSlug) {
+        return register(email, fullName, passwordHash);
+    }
+
+    /**
+     * Creates a new isolated organization, its default {@code general}
+     * workspace (with knowledge base and chatbot), and its {@code ORG_OWNER}
+     * account (1 email = 1 organization).
+     */
+    AcceptedAccount registerOrganization(
+            String organizationName, String fullName, String email, String passwordHash);
 
     /** Validates an invitation token without consuming it. */
     InvitationSnapshot validateInvitation(String rawToken);
@@ -173,11 +198,19 @@ public interface TenantIdentityApi {
     }
 
     /**
-     * @param setupRequired no account exists yet; the web client shows the
-     *                      one-time setup form
+     * @param setupRequired no account exists yet in single-organization mode;
+     *                      the web client shows the one-time setup form
      * @param selfRegistrationAllowed accounts may be created by their owners
-     *                               through the public register endpoint
+     *                                through the public register endpoint
+     * @param multiOrgEnabled hosted multi-organization self-signup is enabled
      */
-    record RegistrationStatus(boolean setupRequired, boolean selfRegistrationAllowed) {
+    record RegistrationStatus(
+            boolean setupRequired,
+            boolean selfRegistrationAllowed,
+            boolean multiOrgEnabled) {
+
+        public RegistrationStatus(boolean setupRequired, boolean selfRegistrationAllowed) {
+            this(setupRequired, selfRegistrationAllowed, false);
+        }
     }
 }

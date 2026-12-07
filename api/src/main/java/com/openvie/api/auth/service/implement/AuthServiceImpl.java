@@ -16,6 +16,7 @@ package com.openvie.api.auth.service.implement;
 
 import com.openvie.api.auth.dto.request.AcceptInvitationRequest;
 import com.openvie.api.auth.dto.request.LoginRequest;
+import com.openvie.api.auth.dto.request.RegisterOrgRequest;
 import com.openvie.api.auth.dto.request.RegisterRequest;
 import com.openvie.api.auth.dto.request.SsoExchangeRequest;
 import com.openvie.api.auth.dto.response.AuthResponse;
@@ -335,8 +336,22 @@ public class AuthServiceImpl implements AuthService {
     @Transactional
     public AuthResponse register(RegisterRequest request, HttpServletResponse response) {
         String passwordHash = credentialService.hashNewPassword(request.getPassword());
-        AcceptedAccount account = identityApi.register(
-                request.getEmail(), request.getFullName(), passwordHash);
+        String orgSlug = request.getOrgSlug();
+        AcceptedAccount account = (orgSlug == null || orgSlug.isBlank())
+                ? identityApi.register(request.getEmail(), request.getFullName(), passwordHash)
+                : identityApi.register(request.getEmail(), request.getFullName(), passwordHash, orgSlug);
+        return deliver(credentialsFor(account), response);
+    }
+
+    @Override
+    @Transactional
+    public AuthResponse registerOrganization(RegisterOrgRequest request, HttpServletResponse response) {
+        String passwordHash = credentialService.hashNewPassword(request.getPassword());
+        AcceptedAccount account = identityApi.registerOrganization(
+                request.getOrganizationName(),
+                request.getFullName(),
+                request.getEmail(),
+                passwordHash);
         return deliver(credentialsFor(account), response);
     }
 

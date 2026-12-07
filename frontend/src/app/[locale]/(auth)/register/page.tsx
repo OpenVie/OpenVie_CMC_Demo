@@ -14,11 +14,12 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
 import { Link, useRouter } from "@/i18n/navigation";
 import { AlertCircle, Eye, EyeOff, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -41,17 +42,19 @@ type RegisterForm = {
  * self-registration; the API answers 409 otherwise, and this page sends
  * visitors to login when the toggle is off.
  */
-export default function RegisterPage() {
+function RegisterContent() {
   const t = useTranslations("Auth");
   const tr = useTranslations("Register");
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const orgSlug = (searchParams.get("org") || searchParams.get("orgSlug") || "").trim() || undefined;
   const setAuth = useAuthStore((s) => s.setAuth);
   const [apiError, setApiError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
   const [enabled, setEnabled] = useState<boolean | null>(null);
 
   useEffect(() => {
-    registrationStatusApi()
+    registrationStatusApi(orgSlug)
       .then((status) => {
         if (!status.selfRegistrationAllowed || status.setupRequired) {
           router.replace("/login");
@@ -60,7 +63,7 @@ export default function RegisterPage() {
         }
       })
       .catch(() => router.replace("/login"));
-  }, [router]);
+  }, [orgSlug, router]);
 
   const schema = z
     .object({
@@ -90,6 +93,7 @@ export default function RegisterPage() {
         fullName: data.fullName,
         email: data.email,
         password: data.password,
+        ...(orgSlug ? { orgSlug } : {}),
       });
       setAuth(res.user, res.accessToken);
       router.replace("/");
@@ -203,5 +207,13 @@ export default function RegisterPage() {
         </form>
       </div>
     </>
+  );
+}
+
+export default function RegisterPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen" />}>
+      <RegisterContent />
+    </Suspense>
   );
 }

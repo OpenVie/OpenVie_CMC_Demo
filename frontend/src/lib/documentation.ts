@@ -12,73 +12,212 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import type { AppLocale } from "@/i18n/routing"
+import type { AppLocale } from "@/i18n/routing";
 
-export type DocumentationGroupId = "start" | "product" | "admin" | "bizapps"
+export type DocumentationGroupId = "start" | "product" | "admin" | "bizapps" | "api";
 
 export type DocumentationSection = {
-  id: string
-  title: string
-  keywords: string[]
-}
+  id: string;
+  title: string;
+  keywords: string[];
+};
 
 export type DocumentationPage = {
-  href: string
-  title: string
-  description: string
-  group: DocumentationGroupId
-  keywords: string[]
-  sections: DocumentationSection[]
-}
+  href: string;
+  title: string;
+  description: string;
+  group: DocumentationGroupId;
+  keywords: string[];
+  sections: DocumentationSection[];
+};
 
 type LocalizedPage = Omit<DocumentationPage, "href" | "group" | "sections"> & {
-  sections: Record<string, { title: string; keywords?: string[] }>
-}
+  sections: Record<string, { title: string; keywords?: string[] }>;
+};
 
 const structure = [
-  { href: "/documentation", group: "start", sections: ["core-concepts", "quickstarts", "start-paths"] },
-  { href: "/documentation/getting-started", group: "start", sections: ["upload", "index", "test", "next-step"] },
-  { href: "/documentation/auth", group: "start", sections: ["password-sso", "first-login", "switch-workspace", "recover-access"] },
-  { href: "/documentation/documents", group: "product", sections: ["supported-files", "indexing", "viewer-citations", "manage"] },
-  { href: "/documentation/playground", group: "product", sections: ["ask", "sources", "history", "manage"] },
-  { href: "/documentation/workflow", group: "product", sections: ["approval-levels", "task-inbox", "sla-timers", "role-permissions"] },
-  { href: "/documentation/members", group: "admin", sections: ["org-accounts", "create-account", "invite-workspace", "password-status"] },
-  { href: "/documentation/workspaces", group: "admin", sections: ["default-workspace", "visibility", "lifecycle", "membership"] },
-  { href: "/documentation/settings", group: "admin", sections: ["organization", "self-registration", "email-channels"] },
-  { href: "/documentation/api-keys", group: "admin", sections: ["when", "create", "secret-once", "manage", "first-calls"] },
-  { href: "/documentation/bizapps", group: "bizapps", sections: ["overview", "marketplace-install", "manifest", "runtime-views", "reports-knowledge", "credential-vault"] },
-  { href: "/documentation/composer", group: "bizapps", sections: ["canvas-editing", "blocks-entities", "report-builder", "ai-drafting", "template-exchange", "upgrade"] },
-] as const
+  {
+    href: "/documentation",
+    group: "start",
+    sections: ["core-concepts", "quickstarts", "start-paths"],
+  },
+  {
+    href: "/documentation/getting-started",
+    group: "start",
+    sections: ["upload", "index", "test", "next-step"],
+  },
+  {
+    href: "/documentation/auth",
+    group: "start",
+    sections: [
+      "password-sso",
+      "first-login",
+      "switch-workspace",
+      "recover-access",
+    ],
+  },
+  {
+    href: "/documentation/documents",
+    group: "product",
+    sections: ["supported-files", "indexing", "viewer-citations", "manage"],
+  },
+  {
+    href: "/documentation/playground",
+    group: "product",
+    sections: ["ask", "sources", "history", "manage"],
+  },
+  {
+    href: "/documentation/workflow",
+    group: "product",
+    sections: [
+      "approval-levels",
+      "task-inbox",
+      "sla-timers",
+      "role-permissions",
+    ],
+  },
+  {
+    href: "/documentation/members",
+    group: "admin",
+    sections: [
+      "org-accounts",
+      "create-account",
+      "invite-workspace",
+      "password-status",
+    ],
+  },
+  {
+    href: "/documentation/workspaces",
+    group: "admin",
+    sections: ["default-workspace", "visibility", "lifecycle", "membership"],
+  },
+  {
+    href: "/documentation/settings",
+    group: "admin",
+    sections: ["organization", "self-registration", "email-channels"],
+  },
+  {
+    href: "/documentation/api-keys",
+    group: "admin",
+    sections: ["when", "create", "secret-once", "manage", "first-calls"],
+  },
+  {
+    href: "/documentation/bizapps",
+    group: "bizapps",
+    sections: [
+      "overview",
+      "marketplace-install",
+      "manifest",
+      "runtime-views",
+      "reports-knowledge",
+      "credential-vault",
+    ],
+  },
+  {
+    href: "/documentation/composer",
+    group: "bizapps",
+    sections: [
+      "canvas-editing",
+      "blocks-entities",
+      "report-builder",
+      "ai-drafting",
+      "template-exchange",
+      "upgrade",
+    ],
+  },
+  {
+    href: "/documentation/api",
+    group: "api",
+    sections: ["base-url", "auth", "quickstart", "errors", "reference"],
+  },
+  {
+    href: "/documentation/api/authentication",
+    group: "api",
+    sections: ["bearer", "login", "refresh", "api-key", "csrf"],
+  },
+  {
+    href: "/documentation/api/reference",
+    group: "api",
+    sections: ["endpoints"],
+  },
+  {
+    href: "/documentation/api/errors",
+    group: "api",
+    sections: ["error-shape", "status-codes", "auth-errors"],
+  },
+] as const;
 
-export const documentationGroupOrder: DocumentationGroupId[] = ["start", "product", "admin", "bizapps"]
+export const documentationGroupOrder: DocumentationGroupId[] = [
+  "start",
+  "product",
+  "admin",
+  "bizapps",
+  "api",
+];
 
 const groupTitles: Record<AppLocale, Record<DocumentationGroupId, string>> = {
-  en: { start: "Start here", product: "Knowledge & Approvals", admin: "Organization admin", bizapps: "BizApp Platform" },
-  vi: { start: "Bắt đầu", product: "Tri thức & Phê duyệt", admin: "Quản trị tổ chức", bizapps: "Nền tảng BizApp" },
-}
+  en: {
+    start: "Start here",
+    product: "Knowledge & Approvals",
+    admin: "Organization admin",
+    bizapps: "BizApp Platform",
+    api: "API",
+  },
+  vi: {
+    start: "Bắt đầu",
+    product: "Tài liệu & Phê duyệt",
+    admin: "Quản trị organization",
+    bizapps: "Nền tảng BizApp",
+    api: "API",
+  },
+};
 
 const content: Record<AppLocale, Record<string, LocalizedPage>> = {
   en: {
     "/documentation": {
       title: "Documentation overview",
-      description: "Learn the OpenVie workflow and choose the right path for your role.",
+      description:
+        "Learn the OpenVie workflow and choose the right path for your role.",
       keywords: ["overview", "concepts", "quickstart", "roles"],
       sections: {
-        "core-concepts": { title: "Core concepts", keywords: ["workspace", "knowledge base", "chat"] },
-        quickstarts: { title: "Quickstarts", keywords: ["member", "administrator", "first steps"] },
-        "start-paths": { title: "Where to start", keywords: ["chat", "documents", "invitations"] },
+        "core-concepts": {
+          title: "Core concepts",
+          keywords: ["workspace", "knowledge base", "chat"],
+        },
+        quickstarts: {
+          title: "Quickstarts",
+          keywords: ["member", "administrator", "first steps"],
+        },
+        "start-paths": {
+          title: "Where to start",
+          keywords: ["chat", "documents", "invitations"],
+        },
       },
     },
     "/documentation/getting-started": {
       title: "Getting started",
-      description: "Upload your first source, wait for indexing, and test an answer.",
+      description:
+        "Upload your first source, wait for indexing, and test an answer.",
       keywords: ["upload", "indexing", "first answer", "setup"],
-      sections: { upload: { title: "1. Upload a document" }, index: { title: "2. Wait for indexing" }, test: { title: "3. Test the playground" }, "next-step": { title: "4. Choose what to explore next" } },
+      sections: {
+        upload: { title: "1. Upload a document" },
+        index: { title: "2. Wait for indexing" },
+        test: { title: "3. Test the playground" },
+        "next-step": { title: "4. Choose what to explore next" },
+      },
     },
     "/documentation/auth": {
       title: "Sign in & sessions",
-      description: "Password and SSO sign-in, first-login password change, workspace switching, and account recovery.",
-      keywords: ["login", "sso", "keycloak", "password", "workspace switch", "recovery"],
+      description:
+        "Password and SSO sign-in, first-login password change, workspace switching, and account recovery.",
+      keywords: [
+        "login",
+        "sso",
+        "keycloak",
+        "password",
+        "workspace switch",
+        "recovery",
+      ],
       sections: {
         "password-sso": { title: "1. Password or SSO sign-in" },
         "first-login": { title: "2. First login & password change" },
@@ -88,59 +227,105 @@ const content: Record<AppLocale, Record<string, LocalizedPage>> = {
     },
     "/documentation/documents": {
       title: "Documents",
-      description: "Manage source files, indexing, search, citations, and deletion.",
+      description:
+        "Manage source files, indexing, search, citations, and deletion.",
       keywords: ["pdf", "docx", "xlsx", "csv", "indexing", "citations"],
-      sections: { "supported-files": { title: "Supported files and limits" }, indexing: { title: "Indexing statuses" }, "viewer-citations": { title: "Viewer and citations" }, manage: { title: "Search, filter, and delete" } },
+      sections: {
+        "supported-files": { title: "Supported files and limits" },
+        indexing: { title: "Indexing statuses" },
+        "viewer-citations": { title: "Viewer and citations" },
+        manage: { title: "Search, filter, and delete" },
+      },
     },
     "/documentation/playground": {
       title: "Chat playground",
       description: "Ask questions, inspect sources, and manage chat history.",
       keywords: ["chat", "history", "sources", "citations"],
-        sections: { ask: { title: "Ask questions" }, sources: { title: "Review sources and citations" }, history: { title: "Search chat history" }, manage: { title: "Manage chats" } },
+      sections: {
+        ask: { title: "Ask questions" },
+        sources: { title: "Review sources and citations" },
+        history: { title: "Search chat history" },
+        manage: { title: "Manage chats" },
       },
-      "/documentation/workflow": {
-        title: "Workflow & approvals",
-        description: "Two-level document review, task inbox handling, and SLA timer escalations.",
-        keywords: ["workflow", "approval", "flowable", "bpmn", "sla", "tasks"],
-        sections: {
-          "approval-levels": { title: "1. Two-level review process" },
-          "task-inbox": { title: "2. Claiming & completing tasks" },
-          "sla-timers": { title: "3. SLA reminder & escalation timers" },
-          "role-permissions": { title: "4. Role permissions by level" },
+    },
+    "/documentation/workflow": {
+      title: "Workflow & approvals",
+      description:
+        "Two-level document review, task inbox handling, and SLA timer escalations.",
+      keywords: ["workflow", "approval", "flowable", "bpmn", "sla", "tasks"],
+      sections: {
+        "approval-levels": { title: "1. Two-level review process" },
+        "task-inbox": { title: "2. Claiming & completing tasks" },
+        "sla-timers": { title: "3. SLA reminder & escalation timers" },
+        "role-permissions": { title: "4. Role permissions by level" },
+      },
+    },
+    "/documentation/bizapps": {
+      title: "BizApps platform",
+      description:
+        "Installable apps, the manifest contract, runtime views, declarative reports, knowledge grounding, and the credential vault.",
+      keywords: [
+        "bizapps",
+        "crm",
+        "booking",
+        "signature",
+        "vault",
+        "marketplace",
+        "manifest",
+        "reports",
+        "export",
+      ],
+      sections: {
+        overview: { title: "1. What is a BizApp?" },
+        "marketplace-install": { title: "2. Marketplace, install & upgrade" },
+        manifest: { title: "3. The bizapp.v1 manifest" },
+        "runtime-views": { title: "4. Runtime views & record lifecycle" },
+        "reports-knowledge": { title: "5. Reports & AI knowledge" },
+        "credential-vault": {
+          title: "6. Credential vault & outbound security",
         },
       },
-      "/documentation/bizapps": {
-        title: "BizApps platform",
-        description: "Installable apps, the manifest contract, runtime views, declarative reports, knowledge grounding, and the credential vault.",
-        keywords: ["bizapps", "crm", "booking", "signature", "vault", "marketplace", "manifest", "reports", "export"],
-        sections: {
-          overview: { title: "1. What is a BizApp?" },
-          "marketplace-install": { title: "2. Marketplace, install & upgrade" },
-          manifest: { title: "3. The bizapp.v1 manifest" },
-          "runtime-views": { title: "4. Runtime views & record lifecycle" },
-          "reports-knowledge": { title: "5. Reports & AI knowledge" },
-          "credential-vault": { title: "6. Credential vault & outbound security" },
-        },
+    },
+    "/documentation/composer": {
+      title: "Visual composer & AI drafting",
+      description:
+        "Build apps on the canvas, configure blocks, reports and AI drafts, exchange templates, and upgrade safely.",
+      keywords: [
+        "composer",
+        "canvas",
+        "react flow",
+        "ai drafting",
+        "manifest",
+        "templates",
+        "report builder",
+        "upgrade",
+      ],
+      sections: {
+        "canvas-editing": { title: "1. Canvas & authoring modes" },
+        "blocks-entities": { title: "2. Entities & blocks" },
+        "report-builder": { title: "3. Report builder" },
+        "ai-drafting": { title: "4. Drafting apps with AI" },
+        "template-exchange": { title: "5. Export, import & remix templates" },
+        upgrade: { title: "6. Drafts, install & upgrades" },
       },
-      "/documentation/composer": {
-        title: "Visual composer & AI drafting",
-        description: "Build apps on the canvas, configure blocks, reports and AI drafts, exchange templates, and upgrade safely.",
-        keywords: ["composer", "canvas", "react flow", "ai drafting", "manifest", "templates", "report builder", "upgrade"],
-        sections: {
-          "canvas-editing": { title: "1. Canvas & authoring modes" },
-          "blocks-entities": { title: "2. Entities & blocks" },
-          "report-builder": { title: "3. Report builder" },
-          "ai-drafting": { title: "4. Drafting apps with AI" },
-          "template-exchange": { title: "5. Export, import & remix templates" },
-          upgrade: { title: "6. Drafts, install & upgrades" },
-        },
-      },
+    },
     "/documentation/members": {
       title: "Accounts & members",
-      description: "Create organization accounts, invite members, and manage passwords or status.",
-      keywords: ["users", "accounts", "invitations", "password", "activate", "deactivate", "owner"],
+      description:
+        "Create organization accounts, invite members, and manage passwords or status.",
+      keywords: [
+        "users",
+        "accounts",
+        "invitations",
+        "password",
+        "activate",
+        "deactivate",
+        "owner",
+      ],
       sections: {
-        "org-accounts": { title: "1. Organization accounts vs workspace membership" },
+        "org-accounts": {
+          title: "1. Organization accounts vs workspace membership",
+        },
         "create-account": { title: "2. Creating an organization account" },
         "invite-workspace": { title: "3. Inviting members to a workspace" },
         "password-status": { title: "4. Passwords, activation, and removal" },
@@ -148,8 +333,17 @@ const content: Record<AppLocale, Record<string, LocalizedPage>> = {
     },
     "/documentation/workspaces": {
       title: "Workspaces",
-      description: "Default workspace semantics, public versus private spaces, lifecycle, and membership.",
-      keywords: ["workspace", "general", "public", "private", "archive", "membership", "delete documents"],
+      description:
+        "Default workspace semantics, public versus private spaces, lifecycle, and membership.",
+      keywords: [
+        "workspace",
+        "general",
+        "public",
+        "private",
+        "archive",
+        "membership",
+        "delete documents",
+      ],
       sections: {
         "default-workspace": { title: "1. The default workspace" },
         visibility: { title: "2. Public vs private" },
@@ -159,8 +353,16 @@ const content: Record<AppLocale, Record<string, LocalizedPage>> = {
     },
     "/documentation/settings": {
       title: "Organization settings",
-      description: "Organization overview, self-registration toggle, and SMTP email channels.",
-      keywords: ["settings", "self registration", "register", "smtp", "email channel", "test email"],
+      description:
+        "Organization overview, self-registration toggle, and SMTP email channels.",
+      keywords: [
+        "settings",
+        "self registration",
+        "register",
+        "smtp",
+        "email channel",
+        "test email",
+      ],
       sections: {
         organization: { title: "1. Organization overview" },
         "self-registration": { title: "2. Allow self-registration" },
@@ -169,8 +371,21 @@ const content: Record<AppLocale, Record<string, LocalizedPage>> = {
     },
     "/documentation/api-keys": {
       title: "API keys & integrations",
-      description: "Let another internal application call the chat and BizApp data APIs: create a scoped machine key, store the one-time secret, and make the first calls.",
-      keywords: ["api", "api key", "integration", "machine", "bearer", "token", "curl", "chat api", "bizapp", "scope", "idempotency"],
+      description:
+        "Let another internal application call the chat and BizApp data APIs: create a scoped machine key, store the one-time secret, and make the first calls.",
+      keywords: [
+        "api",
+        "api key",
+        "integration",
+        "machine",
+        "bearer",
+        "token",
+        "curl",
+        "chat api",
+        "bizapp",
+        "scope",
+        "idempotency",
+      ],
       sections: {
         when: { title: "1. When to use an API key" },
         create: { title: "2. Creating a key" },
@@ -179,28 +394,92 @@ const content: Record<AppLocale, Record<string, LocalizedPage>> = {
         "first-calls": { title: "5. Your first three calls" },
       },
     },
+    "/documentation/api": {
+      title: "API overview",
+      description: "Base URL, authentication, quickstart, errors, and the complete API reference.",
+      keywords: ["api", "openapi", "rest", "base url"],
+      sections: {
+        "base-url": { title: "1. Base URL" },
+        auth: { title: "2. Authentication" },
+        quickstart: { title: "3. Quickstart" },
+        errors: { title: "4. Errors" },
+        reference: { title: "5. API reference" },
+      },
+    },
+    "/documentation/api/authentication": {
+      title: "API authentication",
+      description: "Use a bearer token from a user session or an organization API key.",
+      keywords: ["api", "auth", "bearer", "jwt", "api key", "csrf"],
+      sections: {
+        bearer: { title: "1. Bearer authentication" },
+        login: { title: "2. Login and SSO" },
+        refresh: { title: "3. Refresh and workspace switching" },
+        "api-key": { title: "4. API keys" },
+        csrf: { title: "5. CSRF protection" },
+      },
+    },
+    "/documentation/api/reference": {
+      title: "API reference",
+      description: "Search all documented API operations by tag, method, or path.",
+      keywords: ["api", "reference", "endpoints", "openapi"],
+      sections: { endpoints: { title: "Endpoints" } },
+    },
+    "/documentation/api/errors": {
+      title: "API errors",
+      description: "Error response envelopes, HTTP status codes, and authentication failures.",
+      keywords: ["api", "errors", "status", "401", "403"],
+      sections: {
+        "error-shape": { title: "1. Error response shape" },
+        "status-codes": { title: "2. HTTP status codes" },
+        "auth-errors": { title: "3. Authentication errors" },
+      },
+    },
   },
   vi: {
     "/documentation": {
       title: "Tổng quan tài liệu",
-      description: "Tìm hiểu quy trình OpenVie và chọn lộ trình phù hợp với vai trò của bạn.",
+      description:
+        "Tìm hiểu quy trình OpenVie và chọn lộ trình phù hợp với vai trò của bạn.",
       keywords: ["tong quan", "khai niem", "bat dau nhanh", "vai tro"],
       sections: {
-        "core-concepts": { title: "Các khái niệm cốt lõi", keywords: ["không gian làm việc", "kho tri thức", "trò chuyện"] },
-        quickstarts: { title: "Bắt đầu nhanh", keywords: ["thành viên", "quản trị viên", "các bước đầu tiên"] },
-        "start-paths": { title: "Nên bắt đầu từ đâu", keywords: ["trò chuyện", "tài liệu", "lời mời"] },
+        "core-concepts": {
+          title: "Các khái niệm cốt lõi",
+          keywords: ["không gian làm việc", "kho tài liệu", "trò chuyện"],
+        },
+        quickstarts: {
+          title: "Bắt đầu nhanh",
+          keywords: ["thành viên", "quản trị viên", "các bước đầu tiên"],
+        },
+        "start-paths": {
+          title: "Nên bắt đầu từ đâu",
+          keywords: ["trò chuyện", "tài liệu", "lời mời"],
+        },
       },
     },
     "/documentation/getting-started": {
       title: "Bắt đầu",
-      description: "Tải nguồn dữ liệu đầu tiên lên, chờ lập chỉ mục và thử một câu trả lời.",
+      description:
+        "Tải nguồn dữ liệu đầu tiên lên, chờ lập chỉ mục và thử một câu trả lời.",
       keywords: ["tải lên", "lập chỉ mục", "câu trả lời đầu tiên", "thiết lập"],
-      sections: { upload: { title: "1. Tải tài liệu lên" }, index: { title: "2. Chờ lập chỉ mục" }, test: { title: "3. Thử khu trò chuyện" }, "next-step": { title: "4. Chọn bước tiếp theo" } },
+      sections: {
+        upload: { title: "1. Tải tài liệu lên" },
+        index: { title: "2. Chờ lập chỉ mục" },
+        test: { title: "3. Thử khu trò chuyện" },
+        "next-step": { title: "4. Chọn bước tiếp theo" },
+      },
     },
     "/documentation/auth": {
       title: "Đăng nhập & phiên",
-      description: "Đăng nhập bằng mật khẩu hoặc SSO, đổi mật khẩu lần đăng nhập đầu, chuyển workspace và phục hồi quyền truy cập.",
-      keywords: ["dang nhap", "sso", "keycloak", "mat khau", "chuyen workspace", "phuc hoi"],
+      description:
+        "Đăng nhập bằng mật khẩu hoặc SSO, đổi mật khẩu lần đăng nhập đầu, chuyển workspace và phục hồi quyền truy cập.",
+      keywords: [
+        "dang nhap",
+        "sso",
+        "keycloak",
+        "mat khau",
+        "chuyen workspace",
+        "phuc hoi",
+      ],
       sections: {
         "password-sso": { title: "1. Đăng nhập bằng mật khẩu hoặc SSO" },
         "first-login": { title: "2. Lần đăng nhập đầu & đổi mật khẩu" },
@@ -210,107 +489,226 @@ const content: Record<AppLocale, Record<string, LocalizedPage>> = {
     },
     "/documentation/documents": {
       title: "Tài liệu",
-      description: "Quản lý tệp nguồn, lập chỉ mục, tìm kiếm, trích dẫn và xóa.",
+      description:
+        "Quản lý tệp nguồn, lập chỉ mục, tìm kiếm, trích dẫn và xóa.",
       keywords: ["pdf", "docx", "xlsx", "csv", "lập chỉ mục", "trích dẫn"],
-      sections: { "supported-files": { title: "Tệp được hỗ trợ và giới hạn" }, indexing: { title: "Trạng thái lập chỉ mục" }, "viewer-citations": { title: "Trình xem và trích dẫn" }, manage: { title: "Tìm kiếm, lọc và xóa" } },
+      sections: {
+        "supported-files": { title: "Tệp được hỗ trợ và giới hạn" },
+        indexing: { title: "Trạng thái lập chỉ mục" },
+        "viewer-citations": { title: "Trình xem và trích dẫn" },
+        manage: { title: "Tìm kiếm, lọc và xóa" },
+      },
     },
     "/documentation/playground": {
       title: "Bảng trò chuyện",
       description: "Đặt câu hỏi, xem nguồn và quản lý lịch sử hội thoại.",
       keywords: ["trò chuyện", "lịch sử", "nguồn", "trích dẫn"],
-        sections: { ask: { title: "Đặt câu hỏi" }, sources: { title: "Xem nguồn và trích dẫn" }, history: { title: "Tìm lịch sử hội thoại" }, manage: { title: "Quản lý cuộc trò chuyện" } },
+      sections: {
+        ask: { title: "Đặt câu hỏi" },
+        sources: { title: "Xem nguồn và trích dẫn" },
+        history: { title: "Tìm lịch sử hội thoại" },
+        manage: { title: "Quản lý cuộc trò chuyện" },
       },
-      "/documentation/workflow": {
-        title: "Quy trình phê duyệt",
-        description: "Luồng phê duyệt tài liệu hai cấp, hộp thư công việc và bộ đếm thời gian SLA.",
-        keywords: ["quy trinh", "phe duyet", "flowable", "bpmn", "sla", "tac vu"],
-        sections: {
-          "approval-levels": { title: "1. Luồng phê duyệt hai cấp" },
-          "task-inbox": { title: "2. Tiếp nhận & xử lý tác vụ" },
-          "sla-timers": { title: "3. Bộ đếm SLA nhắc nhở & chuyển tiếp" },
-          "role-permissions": { title: "4. Phân định quyền theo vai trò" },
+    },
+    "/documentation/workflow": {
+      title: "Quy trình phê duyệt",
+      description:
+        "Luồng phê duyệt tài liệu hai cấp, hộp thư công việc và bộ đếm thời gian SLA.",
+      keywords: ["quy trinh", "phe duyet", "flowable", "bpmn", "sla", "tac vu"],
+      sections: {
+        "approval-levels": { title: "1. Luồng phê duyệt hai cấp" },
+        "task-inbox": { title: "2. Tiếp nhận & xử lý tác vụ" },
+        "sla-timers": { title: "3. Bộ đếm SLA nhắc nhở & chuyển tiếp" },
+        "role-permissions": { title: "4. Phân định quyền theo vai trò" },
+      },
+    },
+    "/documentation/members": {
+      title: "Tài khoản & thành viên",
+      description:
+        "Tạo tài khoản của organization, mời thành viên vào workspace và quản lý mật khẩu, trạng thái.",
+      keywords: [
+        "tai khoan",
+        "nguoi dung",
+        "moi",
+        "mat khau",
+        "kich hoat",
+        "vo hieu hoa",
+        "chu so huu",
+      ],
+      sections: {
+        "org-accounts": {
+          title: "1. Tài khoản organization & thành viên workspace",
         },
+        "create-account": { title: "2. Tạo tài khoản organization" },
+        "invite-workspace": { title: "3. Mời thành viên vào workspace" },
+        "password-status": { title: "4. Mật khẩu, kích hoạt và gỡ bỏ" },
       },
-      "/documentation/members": {
-        title: "Tài khoản & thành viên",
-        description: "Tạo tài khoản của tổ chức, mời thành viên vào workspace và quản lý mật khẩu, trạng thái.",
-        keywords: ["tai khoan", "nguoi dung", "moi", "mat khau", "kich hoat", "vo hieu hoa", "chu so huu"],
-        sections: {
-          "org-accounts": { title: "1. Tài khoản tổ chức & thành viên workspace" },
-          "create-account": { title: "2. Tạo tài khoản tổ chức" },
-          "invite-workspace": { title: "3. Mời thành viên vào workspace" },
-          "password-status": { title: "4. Mật khẩu, kích hoạt và gỡ bỏ" },
-        },
+    },
+    "/documentation/workspaces": {
+      title: "Không gian làm việc",
+      description:
+        "Workspace mặc định, không gian công khai so với riêng tư, vòng đời và tình trạng thành viên.",
+      keywords: [
+        "workspace",
+        "general",
+        "cong khai",
+        "rieng tu",
+        "luu tru",
+        "thanh vien",
+        "xoa tai lieu",
+      ],
+      sections: {
+        "default-workspace": { title: "1. Workspace mặc định" },
+        visibility: { title: "2. Công khai so với riêng tư" },
+        lifecycle: { title: "3. Tạo, đổi tên, lưu trữ" },
+        membership: { title: "4. Thành viên & quyền tài liệu" },
       },
-      "/documentation/workspaces": {
-        title: "Không gian làm việc",
-        description: "Workspace mặc định, không gian công khai so với riêng tư, vòng đời và tình trạng thành viên.",
-        keywords: ["workspace", "general", "cong khai", "rieng tu", "luu tru", "thanh vien", "xoa tai lieu"],
-        sections: {
-          "default-workspace": { title: "1. Workspace mặc định" },
-          visibility: { title: "2. Công khai so với riêng tư" },
-          lifecycle: { title: "3. Tạo, đổi tên, lưu trữ" },
-          membership: { title: "4. Thành viên & quyền tài liệu" },
-        },
+    },
+    "/documentation/settings": {
+      title: "Cài đặt organization",
+      description:
+        "Tổng quan organization, bật/tắt tự đăng ký và kênh email SMTP.",
+      keywords: [
+        "cai dat",
+        "tu dang ky",
+        "dang ky",
+        "smtp",
+        "kenh email",
+        "email thu nghiem",
+      ],
+      sections: {
+        organization: { title: "1. Tổng quan organization" },
+        "self-registration": { title: "2. Cho phép tự đăng ký" },
+        "email-channels": { title: "3. Kênh thư thông báo" },
       },
-      "/documentation/settings": {
-        title: "Cài đặt tổ chức",
-        description: "Tổng quan tổ chức, bật/tắt tự đăng ký và kênh email SMTP.",
-        keywords: ["cai dat", "tu dang ky", "dang ky", "smtp", "kenh email", "email thu nghiem"],
-        sections: {
-          organization: { title: "1. Tổng quan tổ chức" },
-          "self-registration": { title: "2. Cho phép tự đăng ký" },
-          "email-channels": { title: "3. Kênh thư thông báo" },
-        },
+    },
+    "/documentation/api-keys": {
+      title: "API key & tích hợp",
+      description:
+        "Cho phép một ứng dụng nội bộ khác gọi chat API và BizApp data API: tạo khóa máy có scope, lưu secret một lần và thực hiện các lời gọi đầu tiên.",
+      keywords: [
+        "api",
+        "api key",
+        "tich hop",
+        "may",
+        "bearer",
+        "token",
+        "curl",
+        "chat api",
+        "bizapp",
+        "scope",
+        "idempotency",
+      ],
+      sections: {
+        when: { title: "1. Khi nào dùng API key" },
+        create: { title: "2. Tạo khóa" },
+        "secret-once": { title: "3. Secret chỉ hiện một lần" },
+        manage: { title: "4. Danh sách, sử dụng & thu hồi" },
+        "first-calls": { title: "5. Ba lời gọi đầu tiên" },
       },
-      "/documentation/api-keys": {
-        title: "API key & tích hợp",
-        description: "Cho phép một ứng dụng nội bộ khác gọi chat API và BizApp data API: tạo khóa máy có scope, lưu secret một lần và thực hiện các lời gọi đầu tiên.",
-        keywords: ["api", "api key", "tich hop", "may", "bearer", "token", "curl", "chat api", "bizapp", "scope", "idempotency"],
-        sections: {
-          when: { title: "1. Khi nào dùng API key" },
-          create: { title: "2. Tạo khóa" },
-          "secret-once": { title: "3. Secret chỉ hiện một lần" },
-          manage: { title: "4. Danh sách, sử dụng & thu hồi" },
-          "first-calls": { title: "5. Ba lời gọi đầu tiên" },
-        },
-      },
-      "/documentation/bizapps": {
-        title: "Nền tảng BizApp",
-        description: "Ứng dụng kinh doanh cài được, hợp đồng manifest, khung xem runtime, báo cáo khai báo, chiếu tri thức cho trợ lý và kho xác thực.",
-        keywords: ["bizapps", "crm", "booking", "ky so", "vault", "kho ung dung", "manifest", "bao cao", "xuat du lieu"],
-        sections: {
-          overview: { title: "1. BizApp là gì?" },
-          "marketplace-install": { title: "2. Kho ứng dụng, cài đặt & nâng cấp" },
-          manifest: { title: "3. Manifest bizapp.v1" },
-          "runtime-views": { title: "4. Khung xem & vòng đời bản ghi" },
-          "reports-knowledge": { title: "5. Báo cáo & tri thức cho AI" },
-          "credential-vault": { title: "6. Kho xác thực & an toàn kết nối ngoài" },
-        },
-      },
-      "/documentation/composer": {
-        title: "Trình thiết kế trực quan & Soạn thảo AI",
-        description: "Dựng ứng dụng trên canvas, cấu hình thực thể/khối báo cáo, soạn bằng AI, trao đổi template và nâng cấp an toàn.",
-        keywords: ["composer", "canvas", "react flow", "ai drafting", "manifest", "mau ung dung", "report builder", "nang cap"],
-        sections: {
-          "canvas-editing": { title: "1. Canvas & ba chế độ chỉnh sửa" },
-          "blocks-entities": { title: "2. Thực thể & khối nghiệp vụ" },
-          "report-builder": { title: "3. Trình dựng báo cáo" },
-          "ai-drafting": { title: "4. Soạn thảo tự động bằng AI" },
-          "template-exchange": { title: "5. Xuất, nhập & remix template" },
-          upgrade: { title: "6. Bản thảo, cài đặt & nâng cấp" },
+    },
+    "/documentation/bizapps": {
+      title: "Nền tảng BizApp",
+      description:
+        "Ứng dụng kinh doanh cài được, hợp đồng manifest, khung xem runtime, báo cáo khai báo, chiếu tài liệu cho trợ lý và kho xác thực.",
+      keywords: [
+        "bizapps",
+        "crm",
+        "booking",
+        "ky so",
+        "vault",
+        "kho ung dung",
+        "manifest",
+        "bao cao",
+        "xuat du lieu",
+      ],
+      sections: {
+        overview: { title: "1. BizApp là gì?" },
+        "marketplace-install": { title: "2. Kho ứng dụng, cài đặt & nâng cấp" },
+        manifest: { title: "3. Manifest bizapp.v1" },
+        "runtime-views": { title: "4. Khung xem & vòng đời bản ghi" },
+        "reports-knowledge": { title: "5. Báo cáo & tài liệu cho AI" },
+        "credential-vault": {
+          title: "6. Kho xác thực & an toàn kết nối ngoài",
         },
       },
     },
-}
+    "/documentation/composer": {
+      title: "Trình thiết kế trực quan & Soạn thảo AI",
+      description:
+        "Dựng ứng dụng trên canvas, cấu hình thực thể/khối báo cáo, soạn bằng AI, trao đổi template và nâng cấp an toàn.",
+      keywords: [
+        "composer",
+        "canvas",
+        "react flow",
+        "ai drafting",
+        "manifest",
+        "mau ung dung",
+        "report builder",
+        "nang cap",
+      ],
+      sections: {
+        "canvas-editing": { title: "1. Canvas & ba chế độ chỉnh sửa" },
+        "blocks-entities": { title: "2. Thực thể & khối nghiệp vụ" },
+        "report-builder": { title: "3. Trình dựng báo cáo" },
+        "ai-drafting": { title: "4. Soạn thảo tự động bằng AI" },
+        "template-exchange": { title: "5. Xuất, nhập & remix template" },
+        upgrade: { title: "6. Bản thảo, cài đặt & nâng cấp" },
+      },
+    },
+    "/documentation/api": {
+      title: "Tổng quan API",
+      description: "Base URL, xác thực, bắt đầu nhanh, lỗi và tham chiếu API đầy đủ.",
+      keywords: ["api", "openapi", "rest", "base url"],
+      sections: {
+        "base-url": { title: "1. Base URL" },
+        auth: { title: "2. Xác thực" },
+        quickstart: { title: "3. Bắt đầu nhanh" },
+        errors: { title: "4. Lỗi" },
+        reference: { title: "5. Tham chiếu API" },
+      },
+    },
+    "/documentation/api/authentication": {
+      title: "Xác thực API",
+      description: "Dùng bearer token từ phiên người dùng hoặc API key của organization.",
+      keywords: ["api", "xác thực", "bearer", "jwt", "api key", "csrf"],
+      sections: {
+        bearer: { title: "1. Bearer authentication" },
+        login: { title: "2. Đăng nhập và SSO" },
+        refresh: { title: "3. Làm mới token và chuyển workspace" },
+        "api-key": { title: "4. API key" },
+        csrf: { title: "5. Bảo vệ CSRF" },
+      },
+    },
+    "/documentation/api/reference": {
+      title: "Tham chiếu API",
+      description: "Tìm kiếm các API operation theo tag, method hoặc path.",
+      keywords: ["api", "tham chiếu", "endpoint", "openapi"],
+      sections: { endpoints: { title: "Endpoints" } },
+    },
+    "/documentation/api/errors": {
+      title: "Lỗi API",
+      description: "Cấu trúc phản hồi lỗi, mã HTTP và lỗi xác thực.",
+      keywords: ["api", "lỗi", "status", "401", "403"],
+      sections: {
+        "error-shape": { title: "1. Cấu trúc phản hồi lỗi" },
+        "status-codes": { title: "2. Mã HTTP" },
+        "auth-errors": { title: "3. Lỗi xác thực" },
+      },
+    },
+  },
+};
 
 export function getDocumentationGroups(locale: AppLocale) {
-  return documentationGroupOrder.map((id) => ({ id, title: groupTitles[locale][id] }))
+  return documentationGroupOrder.map((id) => ({
+    id,
+    title: groupTitles[locale][id],
+  }));
 }
 
 export function getDocumentationPages(locale: AppLocale): DocumentationPage[] {
   return structure.map((page) => {
-    const localized = content[locale][page.href]
+    const localized = content[locale][page.href];
     return {
       href: page.href,
       group: page.group,
@@ -322,14 +720,18 @@ export function getDocumentationPages(locale: AppLocale): DocumentationPage[] {
         title: localized.sections[id].title,
         keywords: localized.sections[id].keywords ?? [],
       })),
-    }
-  })
+    };
+  });
 }
 
 export function documentationPage(pathname: string, locale: AppLocale = "en") {
-  const normalized = pathname !== "/" ? pathname.replace(/\/$/, "") : pathname
-  const pages = getDocumentationPages(locale)
-  return pages.find((page) => page.href === normalized) ?? pages[0]
+  const normalized = pathname !== "/" ? pathname.replace(/\/$/, "") : pathname;
+  const pages = getDocumentationPages(locale);
+  return pages.find((page) => page.href === normalized) ?? pages[0];
+}
+
+export function isDocumentationHrefActive(href: string, pathname: string): boolean {
+  return pathname === href || (href === "/documentation/api/reference" && pathname.startsWith("/documentation/api/reference/"));
 }
 
 export function normalizeDocumentationSearch(value: string) {
@@ -338,5 +740,5 @@ export function normalizeDocumentationSearch(value: string) {
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/đ/g, "d")
     .replace(/Đ/g, "D")
-    .toLocaleLowerCase()
+    .toLocaleLowerCase();
 }

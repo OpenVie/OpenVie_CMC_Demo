@@ -22,7 +22,9 @@
 
 export function getClientLocale(): "vi" | "en" {
   if (typeof document !== "undefined" && document.documentElement.lang) {
-    return document.documentElement.lang.toLowerCase().startsWith("en") ? "en" : "vi";
+    return document.documentElement.lang.toLowerCase().startsWith("en")
+      ? "en"
+      : "vi";
   }
   return "vi";
 }
@@ -54,7 +56,7 @@ const ERROR_TRANSLATIONS: Record<string, { vi: string; en: string }> = {
     en: "SSO is not enabled",
   },
   "an account already exists for this email": {
-    vi: "Tài khoản với email này đã tồn tại trong tổ chức",
+    vi: "Tài khoản với email này đã tồn tại trong organization",
     en: "An account already exists for this email",
   },
   "email is already taken": {
@@ -64,6 +66,34 @@ const ERROR_TRANSLATIONS: Record<string, { vi: string; en: string }> = {
   "self-registration is not enabled for this installation": {
     vi: "Tính năng tự đăng ký chưa được kích hoạt cho hệ thống này",
     en: "Self-registration is not enabled for this installation",
+  },
+  "self-registration is not enabled for this organization": {
+    vi: "Organization này không bật tính năng tự đăng ký",
+    en: "Self-registration is not enabled for this organization",
+  },
+  "organization slug is required for self-registration": {
+    vi: "Vui lòng cung cấp mã organization (orgSlug) để tự đăng ký",
+    en: "Organization slug is required for self-registration",
+  },
+  "multi-organization registration is not enabled": {
+    vi: "Chế độ đăng ký organization mới đang tắt trên hệ thống này",
+    en: "Multi-organization registration is not enabled",
+  },
+  "organization name is required": {
+    vi: "Vui lòng nhập tên organization",
+    en: "Organization name is required",
+  },
+  "your name is required": {
+    vi: "Vui lòng nhập họ và tên của bạn",
+    en: "Your name is required",
+  },
+  "that is the published development password; choose a fresh one": {
+    vi: "Không thể dùng mật khẩu phát triển mặc định; vui lòng chọn mật khẩu khác",
+    en: "That is the published development password; choose a fresh one",
+  },
+  "password must be at most 128 characters": {
+    vi: "Mật khẩu không được vượt quá 128 ký tự",
+    en: "Password must be at most 128 characters",
   },
   "this installation has already been set up": {
     vi: "Hệ thống đã được thiết lập từ trước",
@@ -90,7 +120,7 @@ const ERROR_TRANSLATIONS: Record<string, { vi: string; en: string }> = {
     en: "You cannot deactivate your own account",
   },
   "the organization owner cannot be deactivated here": {
-    vi: "Không thể vô hiệu hóa chủ sở hữu tổ chức tại đây",
+    vi: "Không thể vô hiệu hóa chủ sở hữu organization tại đây",
     en: "The organization owner cannot be deactivated here",
   },
   "user not found": {
@@ -130,7 +160,7 @@ const ERROR_TRANSLATIONS: Record<string, { vi: string; en: string }> = {
     en: "Workspace is not active",
   },
   "workspace does not belong to your organization": {
-    vi: "Không gian làm việc không thuộc tổ chức của bạn",
+    vi: "Không gian làm việc không thuộc organization của bạn",
     en: "Workspace does not belong to your organization",
   },
   "that account is already a member of this workspace": {
@@ -166,7 +196,7 @@ const ERROR_TRANSLATIONS: Record<string, { vi: string; en: string }> = {
     en: "This action requires workspace admin authority",
   },
   "this action requires organization owner authority": {
-    vi: "Thao tác này yêu cầu quyền chủ sở hữu tổ chức",
+    vi: "Thao tác này yêu cầu quyền chủ sở hữu organization",
     en: "This action requires organization owner authority",
   },
 
@@ -201,10 +231,11 @@ const ERROR_TRANSLATIONS: Record<string, { vi: string; en: string }> = {
     vi: "Từ chối tài liệu bắt buộc phải có lý do",
     en: "A rejection requires a reason",
   },
-  "you cannot approve your own submission. hand it to another reviewer or escalate it upward.": {
-    vi: "Bạn không thể tự duyệt tài liệu do chính mình nộp. Hãy chuyển cho người khác duyệt hoặc chuyển cấp.",
-    en: "You cannot approve your own submission. Hand it to another reviewer or escalate it upward.",
-  },
+  "you cannot approve your own submission. hand it to another reviewer or escalate it upward.":
+    {
+      vi: "Bạn không thể tự duyệt tài liệu do chính mình nộp. Hãy chuyển cho người khác duyệt hoặc chuyển cấp.",
+      en: "You cannot approve your own submission. Hand it to another reviewer or escalate it upward.",
+    },
   "task already claimed by another approver": {
     vi: "Nhiệm vụ này đã được nhận bởi người duyệt khác",
     en: "Task already claimed by another approver",
@@ -217,10 +248,11 @@ const ERROR_TRANSLATIONS: Record<string, { vi: string; en: string }> = {
     vi: "Chỉ nhiệm vụ cấp 1 mới có thể chuyển tiếp lên cấp 2",
     en: "Only level 1 tasks can be handed off to level 2",
   },
-  "approval tasks belong to the document journal — use the approval endpoints": {
-    vi: "Nhiệm vụ thuộc quy trình phê duyệt tài liệu — vui lòng thao tác qua mục Phê duyệt",
-    en: "Approval tasks belong to the document journal — use the approval endpoints",
-  },
+  "approval tasks belong to the document journal — use the approval endpoints":
+    {
+      vi: "Nhiệm vụ thuộc quy trình phê duyệt tài liệu — vui lòng thao tác qua mục Phê duyệt",
+      en: "Approval tasks belong to the document journal — use the approval endpoints",
+    },
   "you can only view approval processes that you submitted": {
     vi: "Bạn chỉ có thể xem các quy trình phê duyệt do chính mình nộp",
     en: "You can only view approval processes that you submitted",
@@ -265,11 +297,18 @@ const ERROR_TRANSLATIONS: Record<string, { vi: string; en: string }> = {
  * Translates a raw server error message to the target locale if known.
  * Returns the translated message, or rawMessage if no translation exists.
  */
-export function localizeErrorMessage(rawMessage: string, targetLocale?: string): string {
+export function localizeErrorMessage(
+  rawMessage: string,
+  targetLocale?: string,
+): string {
   if (!rawMessage || typeof rawMessage !== "string") {
     return "";
   }
-  const locale = (targetLocale?.toLowerCase().startsWith("en") ? "en" : (targetLocale?.toLowerCase().startsWith("vi") ? "vi" : getClientLocale()));
+  const locale = targetLocale?.toLowerCase().startsWith("en")
+    ? "en"
+    : targetLocale?.toLowerCase().startsWith("vi")
+      ? "vi"
+      : getClientLocale();
   const normalized = rawMessage.trim().toLowerCase();
 
   const exact = ERROR_TRANSLATIONS[normalized];
@@ -278,7 +317,9 @@ export function localizeErrorMessage(rawMessage: string, targetLocale?: string):
   }
 
   // Parameterized error matching: "Please wait X seconds before resending"
-  const waitMatch = normalized.match(/^please wait (\d+) seconds before resending$/);
+  const waitMatch = normalized.match(
+    /^please wait (\d+) seconds before resending$/,
+  );
   if (waitMatch) {
     const seconds = waitMatch[1];
     return locale === "vi"

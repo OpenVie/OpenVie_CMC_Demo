@@ -64,11 +64,19 @@ public class SecurityConfig {
             return true;
         }
         String path = request.getServletPath();
-        return path.equals("/api/v1/auth/login")
-                || path.equals("/api/v1/auth/register")
-                || path.equals("/api/v1/auth/sso/exchange")
-                || path.equals("/api/v1/auth/invitations/accept")
-                || path.startsWith("/api/v1/setup");
+        if (path == null || path.isEmpty()) {
+            path = request.getRequestURI();
+            String contextPath = request.getContextPath();
+            if (contextPath != null && !contextPath.isEmpty() && path != null && path.startsWith(contextPath)) {
+                path = path.substring(contextPath.length());
+            }
+        }
+        return "/api/v1/auth/login".equals(path)
+                || "/api/v1/auth/register".equals(path)
+                || "/api/v1/auth/register-org".equals(path)
+                || "/api/v1/auth/sso/exchange".equals(path)
+                || "/api/v1/auth/invitations/accept".equals(path)
+                || (path != null && path.startsWith("/api/v1/setup"));
     };
 
     private final JwtAuthFilter jwtAuthFilter;                  // auth module
@@ -87,6 +95,7 @@ public class SecurityConfig {
             "/api/v1/auth/workspaces/switch",
             "/api/v1/auth/registration-status",
             "/api/v1/auth/register",
+            "/api/v1/auth/register-org",
             "/api/v1/auth/invitations/validate",
             "/api/v1/auth/invitations/accept",
             // One-time claim: the service refuses every call once an account

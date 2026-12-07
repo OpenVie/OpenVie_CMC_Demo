@@ -17,6 +17,7 @@ package com.openvie.api.auth.controller;
 import com.openvie.api.auth.dto.request.AcceptInvitationRequest;
 import com.openvie.api.auth.dto.request.ChangePasswordRequest;
 import com.openvie.api.auth.dto.request.LoginRequest;
+import com.openvie.api.auth.dto.request.RegisterOrgRequest;
 import com.openvie.api.auth.dto.request.SsoExchangeRequest;
 import com.openvie.api.auth.dto.request.RegisterRequest;
 import com.openvie.api.auth.dto.response.AuthResponse;
@@ -222,11 +223,39 @@ public class AuthController extends BaseController {
     @Operation(summary = "Registration status",
             description = "Tells the web client to show the one-time setup form, login, or registration. Public endpoint.")
     @GetMapping("/registration-status")
-    public ResponseEntity<Map<String, Object>> registrationStatus() {
-        RegistrationStatus status = identityApi.registrationStatus();
+    public ResponseEntity<Map<String, Object>> registrationStatus(
+            @RequestParam(required = false) String orgSlug) {
+        RegistrationStatus status = (orgSlug == null || orgSlug.isBlank())
+                ? identityApi.registrationStatus()
+                : identityApi.registrationStatus(orgSlug);
         return ResponseEntity.ok(Map.of(
                 "setupRequired", status.setupRequired(),
-                "selfRegistrationAllowed", status.selfRegistrationAllowed()));
+                "selfRegistrationAllowed", status.selfRegistrationAllowed(),
+                "multiOrgEnabled", status.multiOrgEnabled()));
+    }
+
+    /**
+     * Hosted multi-organization signup (Level 1: 1 email = 1 organization).
+     * Provisions an isolated organization, its default General workspace with
+     * knowledge base and chatbot, and returns an authenticated session.
+     */
+    @Operation(summary = "Register a new organization",
+            description = "Creates a new isolated organization, its default General workspace (with knowledge base "
+                    + "and chatbot), and the ORG_OWNER account, then issues an authenticated session with the "
+                    + "HttpOnly refresh cookie. Public endpoint.")
+    @ApiResponses({
+            @ApiResponse(responseCode = "201", description = "Organization created and owner authenticated."),
+            @ApiResponse(responseCode = "400", description = "Validation failed or weak password.",
+                    content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
+            @ApiResponse(responseCode = "409", description = "Email already exists or multi-org mode is disabled.",
+                    content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    })
+    @PostMapping("/register-org")
+    public ResponseEntity<AuthResponse> registerOrg(
+            @Valid @RequestBody RegisterOrgRequest request,
+            HttpServletResponse response) {
+        return ResponseEntity.status(201)
+                .body(authService.registerOrganization(request, response));
     }
 
     /**

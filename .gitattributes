@@ -3,7 +3,6 @@
 
 # Shell scripts — must be LF for Linux server
 *.sh text eol=lf
-
 # Code files
 *.java text eol=lf
 *.py text eol=lf
@@ -12,7 +11,6 @@
 *.js text eol=lf
 *.jsx text eol=lf
 *.json text eol=lf
-
 # Config files
 *.yml text eol=lf
 *.yaml text eol=lf
@@ -22,7 +20,6 @@
 *.env.example text eol=lf
 Dockerfile text eol=lf
 *.proto text eol=lf
-
 # Binary — don't touch
 *.png binary
 *.jpg binary
@@ -34,3 +31,4 @@ Dockerfile text eol=lf
 *.tar binary
 *.gz binary
 *.class binary
+frontend/public/headless-demo.mp4 filter=lfs diff=lfs merge=lfs -text

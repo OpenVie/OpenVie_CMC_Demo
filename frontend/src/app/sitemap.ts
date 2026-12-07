@@ -22,6 +22,10 @@ const RETAINED_PATHS = [
   "/documentation/getting-started",
   "/documentation/documents",
   "/documentation/playground",
+  "/documentation/api",
+  "/documentation/api/authentication",
+  "/documentation/api/reference",
+  "/documentation/api/errors",
 ] as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

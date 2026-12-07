@@ -237,6 +237,7 @@ export async function registerApi(payload: {
   email: string;
   fullName: string;
   password: string;
+  orgSlug?: string;
 }): Promise<AuthResponse> {
   const res = await fetch(`${getApiBase()}/auth/register`, {
     method: "POST",
@@ -249,8 +250,27 @@ export async function registerApi(payload: {
   return body as AuthResponse;
 }
 
-export async function registrationStatusApi(): Promise<RegistrationStatus> {
-  const res = await fetch(`${getApiBase()}/auth/registration-status`, {
+/** Hosted multi-organization signup: creates a new isolated org + owner session. */
+export async function registerOrgApi(payload: {
+  organizationName: string;
+  fullName: string;
+  email: string;
+  password: string;
+}): Promise<AuthResponse> {
+  const res = await fetch(`${getApiBase()}/auth/register-org`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify(payload),
+  });
+  const body = await parseJsonSafe(res);
+  if (!res.ok) throw authApiError(body);
+  return body as AuthResponse;
+}
+
+export async function registrationStatusApi(orgSlug?: string): Promise<RegistrationStatus> {
+  const query = orgSlug ? `?${new URLSearchParams({ orgSlug }).toString()}` : "";
+  const res = await fetch(`${getApiBase()}/auth/registration-status${query}`, {
     credentials: "include",
   });
   const body = await parseJsonSafe(res);

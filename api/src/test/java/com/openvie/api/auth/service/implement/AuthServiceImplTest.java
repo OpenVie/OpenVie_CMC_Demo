@@ -40,6 +40,7 @@ import org.springframework.test.util.ReflectionTestUtils;
 
 import com.openvie.api.auth.dto.request.AcceptInvitationRequest;
 import com.openvie.api.auth.dto.request.LoginRequest;
+import com.openvie.api.auth.dto.request.RegisterOrgRequest;
 import com.openvie.api.auth.dto.request.RegisterRequest;
 import com.openvie.api.auth.dto.response.AuthResponse;
 import com.openvie.api.auth.model.RefreshToken;
@@ -319,6 +320,31 @@ class AuthServiceImplTest {
         AuthResponse result = service.register(request, response);
 
         assertEquals("new@example.com", result.getUser().getEmail());
+        assertEquals(workspaceA.toString(), result.getUser().getActiveWorkspaceId());
+        assertTrue(response.getHeader("Set-Cookie").contains("refresh_token=refresh-sentinel"));
+    }
+
+    @Test
+    void registerOrganizationValidatesPasswordCreatesOrgAndIssuesOwnerCredentials() {
+        RegisterOrgRequest request = new RegisterOrgRequest();
+        request.setOrganizationName("Demo Enterprise");
+        request.setFullName("Owner Name");
+        request.setEmail("owner@demo.test");
+        request.setPassword("a-fresh-long-password");
+        AcceptedAccount ownerAccount = new AcceptedAccount(
+                userId, orgId, workspaceA, "owner@demo.test", "Owner Name",
+                OrgRole.ORG_OWNER, WorkspaceRole.WORKSPACE_ADMIN, UserStatus.ACTIVE.name(), false);
+        when(credentials.hashNewPassword("a-fresh-long-password")).thenReturn("encoded");
+        when(identity.registerOrganization("Demo Enterprise", "Owner Name", "owner@demo.test", "encoded"))
+                .thenReturn(ownerAccount);
+        MockHttpServletResponse response = new MockHttpServletResponse();
+
+        AuthResponse result = service.registerOrganization(request, response);
+
+        assertEquals("owner@demo.test", result.getUser().getEmail());
+        assertEquals("ORG_OWNER", result.getUser().getOrgRole());
+        assertEquals("WORKSPACE_ADMIN", result.getUser().getWorkspaceRole());
+        assertFalse(result.getUser().isMustChangePassword());
         assertEquals(workspaceA.toString(), result.getUser().getActiveWorkspaceId());
         assertTrue(response.getHeader("Set-Cookie").contains("refresh_token=refresh-sentinel"));
     }

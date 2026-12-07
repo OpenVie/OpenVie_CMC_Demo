@@ -42,4 +42,8 @@ public class RegisterRequest {
     @NotBlank(message = "Password must not be blank")
     @Size(min = 12, max = 128, message = "Password must be at least 12 characters")
     private String password;
+
+    @Size(max = 100)
+    @Schema(description = "Target organization slug. Required when multi-organization mode is enabled.")
+    private String orgSlug;
 }

@@ -69,6 +69,10 @@ public class TenantCredentialService implements TenantCredentials {
             throw new BadRequestException(
                     "Password must be at least " + MIN_PASSWORD_LENGTH + " characters");
         }
+        if (password.length() > MAX_PASSWORD_LENGTH) {
+            throw new BadRequestException(
+                    "Password must be at most " + MAX_PASSWORD_LENGTH + " characters");
+        }
         if (KNOWN_DEV_PASSWORD.equals(password)) {
             throw new BadRequestException("That is the published development password; choose a fresh one");
         }

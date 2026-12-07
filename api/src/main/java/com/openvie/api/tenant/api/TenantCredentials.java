@@ -26,6 +26,7 @@ import java.util.UUID;
 public interface TenantCredentials {
 
     int MIN_PASSWORD_LENGTH = 12;
+    int MAX_PASSWORD_LENGTH = 128;
 
     /**
      * Validates strength and returns the digest to persist.

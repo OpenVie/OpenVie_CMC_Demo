@@ -16,6 +16,7 @@ package com.openvie.api.auth.service;
 
 import com.openvie.api.auth.dto.request.AcceptInvitationRequest;
 import com.openvie.api.auth.dto.request.LoginRequest;
+import com.openvie.api.auth.dto.request.RegisterOrgRequest;
 import com.openvie.api.auth.dto.request.RegisterRequest;
 import com.openvie.api.auth.dto.request.SsoExchangeRequest;
 import com.openvie.api.auth.dto.response.AuthResponse;
@@ -63,6 +64,9 @@ public interface AuthService {
 
     /** Public self-registration; returns credentials for the new account. */
     AuthResponse register(RegisterRequest request, HttpServletResponse response);
+
+    /** Hosted multi-org self-signup; creates a new organization and signs in the owner. */
+    AuthResponse registerOrganization(RegisterOrgRequest request, HttpServletResponse response);
 
     InvitationValidationResponse validateInvitation(String token);
 

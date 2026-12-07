@@ -30,9 +30,11 @@ import org.springframework.mock.web.MockHttpServletResponse;
 
 import tools.jackson.databind.json.JsonMapper;
 
+import com.openvie.api.auth.dto.request.RegisterOrgRequest;
 import com.openvie.api.auth.dto.response.AuthResponse;
 import com.openvie.api.auth.service.AuthService;
 import com.openvie.api.tenant.api.TenantIdentityApi;
+import com.openvie.api.tenant.api.TenantIdentityApi.RegistrationStatus;
 import com.openvie.api.common.exception.custom.UnauthorizedException;
 
 class AuthControllerTest {
@@ -86,5 +88,36 @@ class AuthControllerTest {
 
         assertThrows(UnauthorizedException.class,
                 () -> controller.switchWorkspace(Map.of(), "token", request, response));
+    }
+
+    @Test
+    void registerOrgReturns201WithAuthResponse() {
+        RegisterOrgRequest request = new RegisterOrgRequest();
+        request.setOrganizationName("CMC Corp");
+        request.setFullName("Nguyen Van A");
+        request.setEmail("owner@cmc.test");
+        request.setPassword("a-fresh-long-password");
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        AuthResponse authResponse = AuthResponse.builder().accessToken("jwt-token").build();
+
+        when(authService.registerOrganization(request, response)).thenReturn(authResponse);
+
+        var result = controller.registerOrg(request, response);
+
+        assertEquals(201, result.getStatusCode().value());
+        assertEquals(authResponse, result.getBody());
+        verify(authService).registerOrganization(request, response);
+    }
+
+    @Test
+    void registrationStatusExposesMultiOrgFlag() {
+        when(identityApi.registrationStatus()).thenReturn(new RegistrationStatus(false, false, true));
+
+        var result = controller.registrationStatus(null);
+
+        assertEquals(200, result.getStatusCode().value());
+        assertEquals(false, result.getBody().get("setupRequired"));
+        assertEquals(false, result.getBody().get("selfRegistrationAllowed"));
+        assertEquals(true, result.getBody().get("multiOrgEnabled"));
     }
 }

@@ -27,6 +27,10 @@ public interface OrganizationRepository extends JpaRepository<Organization, UUID
 
     boolean existsBySlug(String slug);
 
+    Optional<Organization> findBySlugIgnoreCase(String slug);
+
+    Optional<Organization> findFirstByOrderByCreatedAtAsc();
+
     /**
      * Serializes concurrent setup submissions: the first transaction takes a
      * transaction-scoped advisory lock, the second blocks, then observes the

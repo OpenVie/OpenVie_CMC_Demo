@@ -45,6 +45,7 @@ function LoginContent() {
   const [showPassword, setShowPassword] = useState(false);
   const [apiError, setApiError] = useState<string | null>(null);
   const [canSelfRegister, setCanSelfRegister] = useState<boolean | null>(null);
+  const [canCreateOrg, setCanCreateOrg] = useState<boolean>(true);
   const [isSsoRedirecting, setIsSsoRedirecting] = useState(false);
   const loginSchema = z.object({
     email: z.string().min(1, t("validation.emailRequired")).email(t("validation.invalidEmail")),
@@ -60,10 +61,14 @@ function LoginContent() {
     let active = true;
     registrationStatusApi()
       .then((status) => {
-        if (active) setCanSelfRegister(!status.setupRequired && status.selfRegistrationAllowed);
+        if (!active) return;
+        setCanSelfRegister(!status.setupRequired && status.selfRegistrationAllowed);
+        setCanCreateOrg(status.multiOrgEnabled ?? true);
       })
       .catch(() => {
-        if (active) setCanSelfRegister(false);
+        if (!active) return;
+        setCanSelfRegister(false);
+        setCanCreateOrg(true);
       });
     return () => { active = false; };
   }, []);
@@ -120,12 +125,12 @@ function LoginContent() {
 
   return (
     <>
-      <div className="ov-auth-brand">
+      <Link href="/" className="ov-auth-brand" aria-label="OpenVie">
         <div className="ov-auth-brand-mark">
           <svg width="26" height="26" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="currentColor" strokeWidth="3" /><circle cx="16" cy="16" r="5" fill="currentColor" /></svg>
         </div>
         <span>OpenVie</span>
-      </div>
+      </Link>
       <p className="ov-auth-tagline">{t("tagline")}</p>
 
       <div className="ov-auth-card">
@@ -265,6 +270,14 @@ function LoginContent() {
         </button>
 
         <div className="ov-auth-footer">
+          {canCreateOrg && (
+            <p>
+              {t("login.noOrganization")}{" "}
+              <Link href="/register-org" className="ov-auth-link">
+                {t("login.createOrganization")}
+              </Link>
+            </p>
+          )}
           {canSelfRegister && (
             <p>
               {t("login.noAccount")}{" "}
@@ -273,7 +286,7 @@ function LoginContent() {
               </Link>
             </p>
           )}
-          {canSelfRegister === false && <p>{t("login.provisioned")}</p>}
+          {canSelfRegister === false && !canCreateOrg && <p>{t("login.provisioned")}</p>}
           <p>
             <Link href="/documentation" className="ov-auth-link">
               {tNav("documentation")}

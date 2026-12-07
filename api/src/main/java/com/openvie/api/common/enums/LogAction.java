@@ -16,6 +16,7 @@ package com.openvie.api.common.enums;
 
 public enum LogAction {
     SETUP_COMPLETED,
+    ORGANIZATION_REGISTERED,
     WORKSPACE_CREATED,
     WORKSPACE_ARCHIVED,
     WORKSPACE_RESTORED,

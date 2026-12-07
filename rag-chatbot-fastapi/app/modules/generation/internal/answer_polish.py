@@ -57,10 +57,10 @@ def _grounded_placeholder(placeholder: str) -> str:
     if "trường" in lowered:
         return "trường/thành viên đăng ký"
     if "đường dẫn" in lowered or "link" in lowered:
-        return "đường dẫn do ban tổ chức cung cấp"
+        return "đường dẫn do ban organization cung cấp"
     if "tên" in lowered:
         return "đơn vị đăng ký"
-    return "phần do ban tổ chức cung cấp"
+    return "phần do ban organization cung cấp"
 
 
 def polish_answer(answer: str) -> str:

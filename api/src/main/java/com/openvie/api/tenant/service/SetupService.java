@@ -19,6 +19,7 @@ import com.openvie.api.common.event.AuditLogEvent;
 import com.openvie.api.common.exception.custom.ConflictException;
 import com.openvie.api.tenant.api.OrgRole;
 import com.openvie.api.tenant.api.TenantCredentials;
+import com.openvie.api.tenant.api.TenantIdentityApi.AcceptedAccount;
 import com.openvie.api.tenant.api.TenantStatus;
 import com.openvie.api.tenant.api.UserStatus;
 import com.openvie.api.tenant.api.WorkspaceRole;
@@ -33,6 +34,7 @@ import com.openvie.api.tenant.repository.UserRepository;
 import com.openvie.api.tenant.repository.WorkspaceMemberRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -57,6 +59,7 @@ public class SetupService {
 
     private static final String DEFAULT_WORKSPACE_NAME = "General";
     private static final String DEFAULT_WORKSPACE_SLUG = "general";
+    private static final int MAX_ORG_SLUG_BASE_LENGTH = 85;
 
     private final OrganizationRepository organizationRepository;
     private final TenantRepository workspaceRepository;
@@ -65,6 +68,13 @@ public class SetupService {
     private final TenantWorkspaceService provisioning;
     private final TenantCredentials credentials;
     private final ApplicationEventPublisher eventPublisher;
+
+    @Value("${app.multi-org.enabled:true}")
+    private boolean multiOrgEnabled = true;
+
+    public boolean isMultiOrgEnabled() {
+        return multiOrgEnabled;
+    }
 
     @Transactional(readOnly = true)
     public boolean required() {
@@ -80,11 +90,61 @@ public class SetupService {
             throw new ConflictException("This installation has already been set up");
         }
         String passwordHash = credentials.hashNewPassword(command.password());
+        AcceptedAccount account = provisionOrganizationWithOwner(
+                command.organizationName(),
+                command.fullName(),
+                command.email(),
+                passwordHash,
+                command.allowSelfRegistration(),
+                LogAction.SETUP_COMPLETED);
+
+        log.info("Installation set up: orgId={}, workspaceId={}, owner={}",
+                account.orgId(), account.workspaceId(), account.email());
+        return new SetupResult(account.orgId(), account.workspaceId(), account.userId());
+    }
+
+    /**
+     * Hosted multi-organization self-signup (Level 1: 1 email = 1 organization).
+     * Provisions an isolated organization, its default {@code general} workspace
+     * (with Knowledge Base + Chatbot), and the {@code ORG_OWNER} account.
+     */
+    @Transactional
+    public AcceptedAccount registerOrganization(
+            String organizationName, String fullName, String email, String passwordHash) {
+        if (!multiOrgEnabled) {
+            throw new ConflictException("Multi-organization registration is not enabled");
+        }
+        AcceptedAccount account = provisionOrganizationWithOwner(
+                organizationName,
+                fullName,
+                email,
+                passwordHash,
+                false,
+                LogAction.ORGANIZATION_REGISTERED);
+
+        log.info("Organization registered: orgId={}, workspaceId={}, owner={}",
+                account.orgId(), account.workspaceId(), account.email());
+        return account;
+    }
+
+    private AcceptedAccount provisionOrganizationWithOwner(
+            String rawOrganizationName,
+            String rawFullName,
+            String rawEmail,
+            String passwordHash,
+            boolean allowSelfRegistration,
+            LogAction auditAction) {
+        String organizationName = requireText(rawOrganizationName, "Organization name is required");
+        String fullName = requireText(rawFullName, "Your name is required");
+        String normalizedEmail = requireText(rawEmail, "Email must not be blank").toLowerCase(Locale.ROOT);
+        if (userRepository.existsByEmailIgnoreCase(normalizedEmail)) {
+            throw new ConflictException("An account already exists for this email");
+        }
 
         Organization organization = new Organization();
-        organization.setName(requireText(command.organizationName(), "Organization name is required"));
-        organization.setSlug(uniqueOrganizationSlug(command.organizationName()));
-        organization.setAllowSelfRegistration(command.allowSelfRegistration());
+        organization.setName(organizationName);
+        organization.setSlug(uniqueOrganizationSlug(organizationName));
+        organization.setAllowSelfRegistration(allowSelfRegistration);
         organizationRepository.save(organization);
 
         Tenant workspace = new Tenant();
@@ -98,11 +158,12 @@ public class SetupService {
 
         User owner = new User();
         owner.setOrganization(organization);
-        owner.setEmail(command.email().trim().toLowerCase(Locale.ROOT));
+        owner.setEmail(normalizedEmail);
         owner.setPasswordHash(passwordHash);
-        owner.setFullName(requireText(command.fullName(), "Your name is required"));
+        owner.setFullName(fullName);
         owner.setRole(OrgRole.ORG_OWNER);
         owner.setStatus(UserStatus.ACTIVE);
+        owner.setMustChangePassword(false);
         userRepository.save(owner);
 
         WorkspaceMember membership = new WorkspaceMember();
@@ -116,15 +177,22 @@ public class SetupService {
         eventPublisher.publishEvent(AuditLogEvent.builder(this)
                 .tenantId(workspace.getId())
                 .userId(owner.getId())
-                .action(LogAction.SETUP_COMPLETED)
+                .action(auditAction)
                 .resourceType("organization")
                 .resourceId(organization.getId())
-                .metadata(Map.of("workspace", workspace.getSlug()))
+                .metadata(Map.of("workspace", workspace.getSlug(), "orgSlug", organization.getSlug()))
                 .build());
 
-        log.info("Installation set up: orgId={}, workspaceId={}, owner={}",
-                organization.getId(), workspace.getId(), owner.getEmail());
-        return new SetupResult(organization.getId(), workspace.getId(), owner.getId());
+        return new AcceptedAccount(
+                owner.getId(),
+                organization.getId(),
+                workspace.getId(),
+                owner.getEmail(),
+                owner.getFullName(),
+                owner.getRole(),
+                WorkspaceRole.WORKSPACE_ADMIN,
+                owner.getStatus().name(),
+                owner.isMustChangePassword());
     }
 
     private String requireText(String value, String message) {
@@ -137,7 +205,16 @@ public class SetupService {
 
     private String uniqueOrganizationSlug(String name) {
         String base = slugify(name);
-        String slug = base.isBlank() ? "organization" : base;
+        if (base.isBlank()) {
+            base = "organization";
+        }
+        if (base.length() > MAX_ORG_SLUG_BASE_LENGTH) {
+            base = base.substring(0, MAX_ORG_SLUG_BASE_LENGTH).replaceAll("-+$", "");
+            if (base.isBlank()) {
+                base = "organization";
+            }
+        }
+        String slug = base;
         int suffix = 1;
         while (organizationRepository.existsBySlug(slug)) {
             slug = base + "-" + suffix++;
@@ -147,7 +224,8 @@ public class SetupService {
 
     /** Accent-folded, lowercase, hyphen-separated identifier. */
     static String slugify(String value) {
-        String normalized = java.text.Normalizer.normalize(value, java.text.Normalizer.Form.NFD);
+        String preFolded = value.replace('đ', 'd').replace('Đ', 'D');
+        String normalized = java.text.Normalizer.normalize(preFolded, java.text.Normalizer.Form.NFD);
         return java.util.regex.Pattern.compile("\\p{InCOMBINING_DIACRITICAL_MARKS}+")
                 .matcher(normalized)
                 .replaceAll("")

@@ -19,15 +19,19 @@ import com.openvie.api.tenant.api.TenantIdentityApi;
 import com.openvie.api.tenant.api.OrgRole;
 import com.openvie.api.tenant.api.UserStatus;
 import com.openvie.api.tenant.api.WorkspaceRole;
+import com.openvie.api.tenant.model.Organization;
 import com.openvie.api.tenant.model.Tenant;
 import com.openvie.api.tenant.model.User;
 import com.openvie.api.tenant.model.WorkspaceMember;
+import com.openvie.api.tenant.repository.OrganizationRepository;
 import com.openvie.api.tenant.repository.TenantRepository;
 import com.openvie.api.tenant.repository.UserRepository;
 import com.openvie.api.tenant.repository.WorkspaceMemberRepository;
+import com.openvie.api.tenant.service.SetupService;
 import com.openvie.api.tenant.service.TenantUserManagementService;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -45,14 +49,46 @@ import java.util.UUID;
  */
 @Service
 @Slf4j(topic = "TENANT-API")
-@RequiredArgsConstructor
 public class TenantModuleApiImpl implements TenantIdentityApi {
 
     private final PasswordEncoder passwordEncoder;
     private final UserRepository userRepository;
     private final TenantRepository tenantRepository;
+    private final OrganizationRepository organizationRepository;
     private final WorkspaceMemberRepository memberRepository;
     private final TenantUserManagementService userManagementService;
+    private final SetupService setupService;
+
+    @Value("${app.multi-org.enabled:true}")
+    private boolean multiOrgEnabled = true;
+
+    @Autowired
+    public TenantModuleApiImpl(
+            PasswordEncoder passwordEncoder,
+            UserRepository userRepository,
+            TenantRepository tenantRepository,
+            OrganizationRepository organizationRepository,
+            WorkspaceMemberRepository memberRepository,
+            TenantUserManagementService userManagementService,
+            SetupService setupService) {
+        this.passwordEncoder = passwordEncoder;
+        this.userRepository = userRepository;
+        this.tenantRepository = tenantRepository;
+        this.organizationRepository = organizationRepository;
+        this.memberRepository = memberRepository;
+        this.userManagementService = userManagementService;
+        this.setupService = setupService;
+    }
+
+    /** Convenience constructor for repository-focused integration tests. */
+    TenantModuleApiImpl(
+            PasswordEncoder passwordEncoder,
+            UserRepository userRepository,
+            TenantRepository tenantRepository,
+            WorkspaceMemberRepository memberRepository,
+            TenantUserManagementService userManagementService) {
+        this(passwordEncoder, userRepository, tenantRepository, null, memberRepository, userManagementService, null);
+    }
 
     @Override
     @Transactional(readOnly = true)
@@ -102,12 +138,34 @@ public class TenantModuleApiImpl implements TenantIdentityApi {
     @Override
     @Transactional(readOnly = true)
     public RegistrationStatus registrationStatus() {
-        if (userRepository.count() == 0) {
-            return new RegistrationStatus(true, false);
+        return registrationStatus(null);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public RegistrationStatus registrationStatus(String orgSlug) {
+        String slug = orgSlug == null ? "" : orgSlug.trim();
+        if (!slug.isEmpty()) {
+            boolean allowed = organizationRepository != null
+                    && organizationRepository.findBySlugIgnoreCase(slug)
+                            .map(Organization::isAllowSelfRegistration)
+                            .orElse(false);
+            boolean setupRequired = !multiOrgEnabled && userRepository.count() == 0;
+            return new RegistrationStatus(setupRequired, allowed, multiOrgEnabled);
         }
-        boolean allowed = tenantRepository.findAll().stream()
-                .anyMatch(workspace -> workspace.getOrganization().isAllowSelfRegistration());
-        return new RegistrationStatus(false, allowed);
+        if (multiOrgEnabled) {
+            return new RegistrationStatus(false, false, true);
+        }
+        if (userRepository.count() == 0) {
+            return new RegistrationStatus(true, false, false);
+        }
+        if (organizationRepository == null || organizationRepository.count() != 1) {
+            return new RegistrationStatus(false, false, false);
+        }
+        boolean allowed = organizationRepository.findFirstByOrderByCreatedAtAsc()
+                .map(Organization::isAllowSelfRegistration)
+                .orElse(false);
+        return new RegistrationStatus(false, allowed, false);
     }
 
     @Override
@@ -160,7 +218,20 @@ public class TenantModuleApiImpl implements TenantIdentityApi {
     @Override
     @Transactional
     public AcceptedAccount register(String email, String fullName, String passwordHash) {
-        return userManagementService.register(email, fullName, passwordHash);
+        return userManagementService.register(email, fullName, passwordHash, null);
+    }
+
+    @Override
+    @Transactional
+    public AcceptedAccount register(String email, String fullName, String passwordHash, String orgSlug) {
+        return userManagementService.register(email, fullName, passwordHash, orgSlug);
+    }
+
+    @Override
+    @Transactional
+    public AcceptedAccount registerOrganization(
+            String organizationName, String fullName, String email, String passwordHash) {
+        return setupService.registerOrganization(organizationName, fullName, email, passwordHash);
     }
 
     @Override
