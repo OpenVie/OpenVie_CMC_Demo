@@ -418,6 +418,9 @@ export function LandingPage() {
             <a href="#open-source" className="ov-landing-nav-link" onClick={goToStep(6)}>
               {t("nav.openSource")}
             </a>
+            <Link href="/documentation" className="ov-landing-nav-link">
+              {t("nav.docs")}
+            </Link>
           </nav>
 
           <div className="flex items-center gap-2">

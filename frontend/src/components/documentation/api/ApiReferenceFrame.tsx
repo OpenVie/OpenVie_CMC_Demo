@@ -20,7 +20,7 @@ import { ApiReferenceSidebar } from "@/components/documentation/api/ApiReference
 export async function ApiReferenceFrame({ groups, activeEndpoint, children }: { groups: TagGroup[]; activeEndpoint?: string; children: ReactNode }) {
   const t = await getTranslations("DocumentationApi")
   return (
-    <div className="grid min-w-0 gap-8 xl:grid-cols-[220px_minmax(0,1fr)]">
+    <div className="grid min-w-0 gap-8 xl:grid-cols-[280px_minmax(0,1fr)] 2xl:grid-cols-[320px_minmax(0,1fr)]">
       <aside className="sticky top-20 hidden max-h-[calc(100dvh-6rem)] overflow-y-auto xl:block">
         <ApiReferenceSidebar groups={groups} activeEndpoint={activeEndpoint} idPrefix="desktop" />
       </aside>

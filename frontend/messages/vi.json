@@ -1623,9 +1623,7 @@
   },
   "RegisterOrg": {
     "tagline": "Khởi tạo organization OpenVie DX-OS độc lập chỉ trong vài giây",
-    "badge": "Đa organization · 1 Email = 1 Organization riêng",
     "title": "Tạo organization dùng thử",
-    "description": "Tự động khởi tạo organization cô lập, không gian làm việc mặc định General, cơ sở tài liệu, trợ lý AI và quyền chủ sở hữu ORG_OWNER.",
     "organizationName": "Tên organization / doanh nghiệp",
     "organizationPlaceholder": "VD: Công ty Cổ phần Công nghệ Số Việt",
     "fullNamePlaceholder": "Họ và tên của bạn",

@@ -1623,9 +1623,7 @@
   },
   "RegisterOrg": {
     "tagline": "Launch an isolated OpenVie DX-OS organization in seconds",
-    "badge": "Hosted Multi-Org · 1 Email = 1 Organization",
     "title": "Create your organization",
-    "description": "Provisions a dedicated organization, default General workspace, knowledge base, AI assistant, and ORG_OWNER access.",
     "organizationName": "Organization / enterprise name",
     "organizationPlaceholder": "e.g. Acme Digital Corp",
     "fullNamePlaceholder": "Your full name",

@@ -19,7 +19,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useTranslations } from "next-intl";
-import { AlertCircle, ArrowLeft, Building2, Eye, EyeOff, Loader2, X } from "lucide-react";
+import { AlertCircle, ArrowLeft, Eye, EyeOff, Loader2, X } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/components/providers/StoreProvider";
@@ -108,12 +108,7 @@ export default function RegisterOrgPage() {
       <p className="ov-auth-tagline">{to("tagline")}</p>
 
       <div className="ov-auth-card">
-        <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[#1fb6ff]/30 bg-[#1fb6ff]/10 px-2.5 py-1 text-xs font-semibold text-[#1fb6ff]">
-          <Building2 className="size-3.5" />
-          <span>{to("badge")}</span>
-        </div>
         <h1>{to("title")}</h1>
-        <p className="ov-auth-subtitle">{to("description")}</p>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div className="space-y-1.5">

@@ -93,6 +93,9 @@ export default function ApiKeysPage() {
   );
   const workspaceName = (workspaceId: string) =>
     workspaces.find(workspace => workspace.id === workspaceId)?.name ?? workspaceId;
+  const workspaceOptions = workspaces
+    .filter(workspace => workspace.status !== "ARCHIVED")
+    .map(workspace => ({ value: workspace.id, label: workspace.name }));
 
   const loadKeys = useCallback(async () => {
     setLoading(true);
@@ -333,6 +336,7 @@ export default function ApiKeysPage() {
           <div className="space-y-1.5">
             <Label>{t("workspace")}</Label>
             <Select
+              items={workspaceOptions}
               value={formWorkspaceId}
               onValueChange={value => {
                 if (value != null) setFormWorkspaceId(value);
@@ -341,9 +345,9 @@ export default function ApiKeysPage() {
             >
               <SelectTrigger><SelectValue placeholder={t("workspacePlaceholder")} /></SelectTrigger>
               <SelectContent>
-                {workspaces.filter(workspace => workspace.status !== "ARCHIVED").map(workspace => (
-                  <SelectItem key={workspace.id} value={workspace.id}>
-                    {workspace.name}
+                {workspaceOptions.map(option => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
                   </SelectItem>
                 ))}
               </SelectContent>

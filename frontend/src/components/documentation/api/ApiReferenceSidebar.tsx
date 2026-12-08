@@ -49,9 +49,9 @@ export function ApiReferenceSidebar({ groups, activeEndpoint, idPrefix = "api" }
                 const slug = endpointSlug(endpoint)
                 const active = slug === activeEndpoint
                 return (
-                  <Link key={endpoint.id} href={`/documentation/api/reference/${slug}`} aria-current={active ? "page" : undefined} className={cn("ov-api-nav-endpoint block rounded-md px-3 py-2", active ? "bg-primary/10 text-primary" : "text-[var(--ov-docs-muted)] hover:bg-[var(--ov-docs-surface)] hover:text-[var(--ov-docs-text)]")}>
-                    <span className="flex items-center gap-2"><span className={`ov-method-chip ov-method-${endpoint.method}`}>{endpoint.method.toUpperCase()}</span><code className="truncate text-[11px]">{shortPath(endpoint.path)}</code></span>
-                    <span className="mt-1 block truncate pl-1 text-xs">{endpoint.operation.summary ?? endpoint.path}</span>
+                  <Link key={endpoint.id} href={`/documentation/api/reference/${slug}`} aria-current={active ? "page" : undefined} title={`${endpoint.method.toUpperCase()} ${endpoint.path}`} className={cn("ov-api-nav-endpoint block rounded-md px-3 py-2", active ? "bg-primary/10 text-primary" : "text-[var(--ov-docs-muted)] hover:bg-[var(--ov-docs-surface)] hover:text-[var(--ov-docs-text)]")}>
+                    <span className="flex items-start gap-2"><span className={`ov-method-chip ov-method-${endpoint.method}`}>{endpoint.method.toUpperCase()}</span><code className="ov-api-nav-path">{shortPath(endpoint.path).split("/").filter(Boolean).map((segment, index) => <span key={index}>/{segment}<wbr /></span>)}</code></span>
+                    <span className="ov-api-nav-summary mt-1 block pl-1">{endpoint.operation.summary ?? endpoint.path}</span>
                   </Link>
                 )
               })}
